@@ -605,6 +605,8 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     placeHorizontalRow(ifacesOn(actId, "S"), y + ms.h, x + 20);
   };
 
+  /** Marktsegment-Stapel rechts, wenn die Austausche überwiegend von links kommen (Ü05 S. 20) */
+  const stackRight = (a: Actor) => a.kind === "marketSegment" && ifacesOn(a.id, "W").length > ifacesOn(a.id, "E").length;
   const placeActor = (a: Actor, x: number, y: number) => {
     const ms = measured.get(a.id)!;
     const box: BoxGeom = {
@@ -615,6 +617,7 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
       w: ms.w,
       h: ms.h,
       label: { ...ms.header, x: x + 8, y: y + 8 + L.ACTOR_FONT - 1 + (ifacesOn(a.id, "N").length ? 6 : 0) },
+      ...(a.kind === "marketSegment" ? { stack: stackRight(a) ? ("right" as const) : ("left" as const) } : {}),
     };
     frag.boxes.push(box);
     boxById.set(a.id, box);
@@ -624,7 +627,10 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     const gaps = internalGaps(a.id);
     ch.forEach((c, k) => {
       const cm = measured.get(c)!;
-      if (a.kind === "compositeActor") placeActor(ix.actors.get(c)!, x + leftM + cm.decor, cy);
+      if (a.kind === "compositeActor") {
+        const ca = ix.actors.get(c)!;
+        placeActor(ca, x + leftM + (stackRight(ca) ? 0 : cm.decor), cy);
+      }
       else placeActivity(c, x + leftM, cy);
       cy += cm.h + cm.decor + (gaps.has(k) ? L.GAP_INT : L.GAP);
     });
@@ -639,7 +645,7 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     frag = { boxes: [], ovals: [], ports: [], scenarioNodes: [] };
     const a = ix.actors.get(u)!;
     const ms = measureActor(a);
-    placeActor(a, ms.decor, 0);
+    placeActor(a, stackRight(a) ? 0 : ms.decor, 0);
     unitFrag.set(u, frag);
   }
   // Szenario nach dem Platzieren (Anker = Ovalmitten)
@@ -876,6 +882,19 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     const pts = ns(e.from) ? ortho(a, b, "v") : ns(e.to) ? ortho(a, b, "h1") : ortho(a, b, "h");
     geometry.scenarioEdges.push({ id: `${e.from}->${e.to}`, from: e.from, to: e.to, points: simplify(pts) });
   }
+  // manuell verschobene Beschriftungen (Versatz relativ zur berechneten Position)
+  const labelOffsets = opts.previous?.labels ?? {};
+  const keptLabels: Record<string, { dx: number; dy: number }> = {};
+  const shiftLabel = (id: string, t: { x: number; y: number }) => {
+    const o = labelOffsets[id];
+    if (!o) return;
+    t.x += o.dx;
+    t.y += o.dy;
+    keptLabels[id] = o;
+  };
+  for (const b of geometry.boxes) shiftLabel(b.id, b.label);
+  for (const ex of geometry.exchanges) shiftLabel(ex.id, ex.label);
+
   // Grenzen
   let x0 = Infinity,
     y0 = Infinity,
@@ -889,8 +908,16 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
   };
   for (const b of geometry.boxes) {
     const d = b.kind === "marketSegment" ? 2 * L.SEG : 0;
-    grow(b.x - d, b.y);
-    grow(b.x + b.w, b.y + b.h + d);
+    const right = b.stack === "right";
+    grow(b.x - (right ? 0 : d), b.y);
+    grow(b.x + b.w + (right ? d : 0), b.y + b.h + d);
+  }
+  for (const b of geometry.boxes) {
+    if (!labelOffsets[b.id]) continue; // verschobene Namen können aus dem Kasten herausragen
+    const t = b.label;
+    const w = Math.max(...t.lines.map((l) => m.width(l, t.size, t.bold)));
+    grow(t.anchor === "middle" ? t.x - w / 2 : t.x, t.y - t.size);
+    grow((t.anchor === "middle" ? t.x - w / 2 : t.x) + w, t.y + (t.lines.length - 1) * t.lineHeight + 4);
   }
   for (const o of geometry.ovals) {
     grow(o.x, o.y);
@@ -917,6 +944,7 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     layout.interfaces[i.id] = { side: ifaceSide.get(i.id)!, order: sameSide.indexOf(i), pinned: false };
   }
   for (const ex of geometry.exchanges) layout.edges[ex.id] = { bendPoints: ex.points.slice(1, -1) };
+  if (Object.keys(keptLabels).length) layout.labels = keptLabels;
   return { geometry, layout };
 }
 

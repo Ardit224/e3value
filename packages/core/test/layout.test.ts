@@ -195,3 +195,42 @@ describe("Verbindungspunkte (Ü05 S. 16)", () => {
     }
   });
 });
+
+describe("Marktsegment-Stapel (Ü05 S. 20)", () => {
+  it("liegt auf der von den Austauschen abgewandten Seite", async () => {
+    const m = loadFixture("geschenkportal");
+    const { geometry } = await layoutModel(m);
+    const stack = (name: string) => geometry.boxes.find((b) => b.id === m.actors.find((a) => a.name === name)!.id)!.stack;
+    expect(stack("Käufer/Kunden")).toBe("left");
+    expect(stack("Spielwarenhändler")).toBe("right");
+    expect(stack("Buchhändler")).toBe("right");
+    const svg = renderSvg(geometry);
+    const bh = geometry.boxes.find((b) => b.stack === "right")!;
+    expect(svg).toContain(`x="${Math.round((bh.x + 16) * 10) / 10}"`);
+  });
+});
+
+describe("verschobene Beschriftungen", () => {
+  it("Versatz wird angewendet, bleibt beim Neu-Layout und beim Verschieben des Kastens erhalten", async () => {
+    const m = loadFixture("logistik");
+    const first = await layoutModel(m);
+    const ex = first.geometry.exchanges[0]!;
+    const actor = first.geometry.boxes.find((b) => b.kind !== "activity")!;
+    const prev = { ...first.layout, labels: { [ex.id]: { dx: 30, dy: -20 }, [actor.id]: { dx: 5, dy: 40 } } };
+    const second = await layoutModel(m, { previous: prev });
+    const ex2 = second.geometry.exchanges.find((e) => e.id === ex.id)!;
+    expect(ex2.label.x).toBe(ex.label.x + 30);
+    expect(ex2.label.y).toBe(ex.label.y - 20);
+    expect(second.layout.labels).toEqual(prev.labels);
+    // Kasten zusätzlich verschieben: Name wandert mit, Versatz bleibt relativ
+    const node = second.layout.nodes[actor.id]!;
+    const moved = { ...second.layout, nodes: { ...second.layout.nodes, [actor.id]: { ...node, x: node.x + 100, pinned: true } } };
+    const third = await layoutModel(m, { previous: moved });
+    const a3 = third.geometry.boxes.find((b) => b.id === actor.id)!;
+    expect(a3.label.x).toBe(actor.label.x + 100 + 5);
+    expect(a3.label.y).toBe(actor.label.y + 40);
+    const svg = renderSvg(third.geometry);
+    expect(svg).toContain(`data-label="${ex.id}"`);
+    expect(E3Layout.safeParse(third.layout).success).toBe(true);
+  });
+});

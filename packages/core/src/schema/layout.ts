@@ -28,11 +28,16 @@ export const EdgeLayout = z.strictObject({
   bendPoints: z.array(LayoutPoint).default([]),
 });
 
+/** manuell verschobene Beschriftung: Versatz zur berechneten Position (bleibt beim Neu-Layout erhalten) */
+export const LabelOffset = z.strictObject({ dx: z.number(), dy: z.number() });
+
 export const E3Layout = z.strictObject({
   modelId: Id.optional(),
   nodes: z.record(Id, NodeLayout).default({}),
   interfaces: z.record(Id, InterfaceLayout).default({}),
   edges: z.record(Id, EdgeLayout).default({}),
+  /** Schlüssel: Kasten-ID (Name von Akteur/Aktivität) oder Austausch-ID (Linienbeschriftung) */
+  labels: z.record(Id, LabelOffset).optional(),
 });
 
 export type E3Layout = z.infer<typeof E3Layout>;

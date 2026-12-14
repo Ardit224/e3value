@@ -15,12 +15,13 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const n = (x: number) => (Math.round(x * 10) / 10).toString();
 const pts = (ps: Point[]) => ps.map((p) => `${n(p.x)},${n(p.y)}`).join(" ");
 
-function text(t: TextBlock, cls: string): string {
+function text(t: TextBlock, cls: string, labelId?: string): string {
   const tspans = t.lines
     .map((l, i) => `<tspan x="${n(t.x)}" y="${n(t.y + i * t.lineHeight)}">${esc(l)}</tspan>`)
     .join("");
   const title = t.full ? `<title>${esc(t.full)}</title>` : "";
-  return `<text class="${cls}" font-family="${FONT}" font-size="${t.size}"${t.bold ? ' font-weight="bold"' : ""}${
+  const lid = labelId ? ` data-label="${esc(labelId)}"` : "";
+  return `<text class="${cls}"${lid} font-family="${FONT}" font-size="${t.size}"${t.bold ? ' font-weight="bold"' : ""}${
     t.anchor === "middle" ? ' text-anchor="middle"' : ""
   }>${title}${tspans}</text>`;
 }
@@ -89,7 +90,7 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
     const fill = x.kind === "compositeActor" ? COLORS.composite : COLORS.actor;
     if (x.kind === "marketSegment")
       for (const d of [16, 8])
-        out.push(`<rect x="${n(x.x - d)}" y="${n(x.y + d)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`);
+        out.push(`<rect x="${n(x.stack === "right" ? x.x + d : x.x - d)}" y="${n(x.y + d)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`);
     out.push(`<rect class="${x.kind}" ${id} x="${n(x.x)}" y="${n(x.y)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`);
   }
   out.push(`</g>`);
@@ -121,11 +122,11 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
 
   // Beschriftungen
   out.push(`<g id="labels">`);
-  for (const x of boxes) out.push(text(x.label, x.kind === "activity" ? "label-activity" : "label-actor"));
+  for (const x of boxes) out.push(text(x.label, x.kind === "activity" ? "label-activity" : "label-actor", x.id));
   for (const e of g.exchanges) {
     // weißer Hof als eigenes Element darunter (paint-order wird von PDF-Konvertern nicht unterstützt)
-    out.push(text(e.label, "label-halo").replace("<text ", `<text fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" `));
-    out.push(text(e.label, "label-exchange"));
+    out.push(text(e.label, "label-halo", e.id).replace("<text ", `<text fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" `));
+    out.push(text(e.label, "label-exchange", e.id));
   }
   out.push(`</g>`);
   out.push(`</svg>`);

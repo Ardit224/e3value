@@ -86,30 +86,51 @@ export function App() {
     setPins(last.pins);
   }
 
-  // ---- Verschieben per Maus: Geisterrahmen während des Ziehens, beim Loslassen fixieren und neu layouten
-  const drag = useRef<{ unit: string; start: DOMPoint; ghost: SVGRectElement; box: { x: number; y: number; w: number; h: number } } | null>(null);
+  // ---- Verschieben per Maus
+  // Kästen: Geisterrahmen während des Ziehens, beim Loslassen fixieren und neu layouten.
+  // Beschriftungen: Text wandert direkt mit, beim Loslassen wird der Versatz in der Layout-Ebene gespeichert.
+  type Drag =
+    | { kind: "box"; unit: string; start: DOMPoint; ghost: SVGRectElement; box: { x: number; y: number; w: number; h: number } }
+    | { kind: "label"; id: string; start: DOMPoint; els: SVGElement[] };
+  const drag = useRef<Drag | null>(null);
   function svgPoint(e: React.PointerEvent): DOMPoint | null {
     const el = diagramRef.current?.querySelector("svg");
     const ctm = el?.getScreenCTM();
     return ctm ? new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse()) : null;
   }
+  /** aktuelles Layout mit den bisherigen Fixierungen als Grundlage für eine neue Verschiebung */
+  function basePins(l: E3Layout): E3Layout {
+    const prev = pins ?? l;
+    return {
+      ...l,
+      nodes: Object.fromEntries(Object.entries(l.nodes).map(([k, n]) => [k, { ...n, pinned: !!prev.nodes[k]?.pinned }])),
+      ...(pins?.labels || l.labels ? { labels: { ...(l.labels ?? {}), ...(pins?.labels ?? {}) } } : {}),
+    };
+  }
   function onPointerDown(e: React.PointerEvent) {
     if (!model || !layout || e.button !== 0) return;
-    const id = (e.target as Element).closest("[data-id]")?.getAttribute("data-id");
-    if (!id) return;
-    const iface = model.interfaces.find((i) => i.id === id || i.ports.some((p) => p.id === id));
-    const sNode = model.scenario?.nodes.find((n) => n.id === id);
-    const unit = topLevelUnit(model, iface?.owner ?? sNode?.owner ?? id);
-    const box = unit ? layout.nodes[unit] : undefined;
     const start = svgPoint(e);
     const svgEl = diagramRef.current?.querySelector("svg");
-    if (!unit || !box || !start || !svgEl) return;
-    const ghost = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    for (const [k, v] of Object.entries({ x: box.x, y: box.y, width: box.w, height: box.h }))
-      ghost.setAttribute(k, String(v));
-    ghost.setAttribute("class", "drag-ghost");
-    svgEl.appendChild(ghost);
-    drag.current = { unit, start, ghost, box };
+    if (!start || !svgEl) return;
+    const labelId = (e.target as Element).closest("[data-label]")?.getAttribute("data-label");
+    if (labelId) {
+      const els = [...svgEl.querySelectorAll<SVGElement>(`[data-label="${CSS.escape(labelId)}"]`)];
+      drag.current = { kind: "label", id: labelId, start, els };
+    } else {
+      const id = (e.target as Element).closest("[data-id]")?.getAttribute("data-id");
+      if (!id) return;
+      const iface = model.interfaces.find((i) => i.id === id || i.ports.some((p) => p.id === id));
+      const sNode = model.scenario?.nodes.find((n) => n.id === id);
+      const unit = topLevelUnit(model, iface?.owner ?? sNode?.owner ?? id);
+      const box = unit ? layout.nodes[unit] : undefined;
+      if (!unit || !box) return;
+      const ghost = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      for (const [k, v] of Object.entries({ x: box.x, y: box.y, width: box.w, height: box.h }))
+        ghost.setAttribute(k, String(v));
+      ghost.setAttribute("class", "drag-ghost");
+      svgEl.appendChild(ghost);
+      drag.current = { kind: "box", unit, start, ghost, box };
+    }
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
     e.preventDefault();
   }
@@ -117,29 +138,36 @@ export function App() {
     const d = drag.current;
     const p = d && svgPoint(e);
     if (!d || !p) return;
-    d.ghost.setAttribute("x", String(d.box.x + p.x - d.start.x));
-    d.ghost.setAttribute("y", String(d.box.y + p.y - d.start.y));
+    const dx = p.x - d.start.x;
+    const dy = p.y - d.start.y;
+    if (d.kind === "box") {
+      d.ghost.setAttribute("x", String(d.box.x + dx));
+      d.ghost.setAttribute("y", String(d.box.y + dy));
+    } else for (const el of d.els) el.setAttribute("transform", `translate(${dx} ${dy})`);
   }
   function onPointerUp(e: React.PointerEvent) {
     const d = drag.current;
     drag.current = null;
     if (!d || !model || !layout) return;
-    d.ghost.remove();
+    if (d.kind === "box") d.ghost.remove();
     const p = svgPoint(e);
     if (!p) return;
     const dx = Math.round(p.x - d.start.x);
     const dy = Math.round(p.y - d.start.y);
-    if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
-    const base = pins ?? layout;
-    edit(model, {
-      ...layout,
-      nodes: {
-        ...Object.fromEntries(Object.entries(layout.nodes).map(([k, n]) => [k, { ...n, pinned: !!base.nodes[k]?.pinned }])),
-        [d.unit]: { ...d.box, x: d.box.x + dx, y: d.box.y + dy, pinned: true },
-      },
-    });
+    if (Math.abs(dx) < 3 && Math.abs(dy) < 3) {
+      if (d.kind === "label") for (const el of d.els) el.removeAttribute("transform");
+      return;
+    }
+    const base = basePins(layout);
+    if (d.kind === "box") {
+      edit(model, { ...base, nodes: { ...base.nodes, [d.unit]: { ...d.box, x: d.box.x + dx, y: d.box.y + dy, pinned: true } } });
+    } else {
+      const old = base.labels?.[d.id] ?? { dx: 0, dy: 0 };
+      edit(model, { ...base, labels: { ...(base.labels ?? {}), [d.id]: { dx: old.dx + dx, dy: old.dy + dy } } });
+    }
   }
-  const pinnedCount = pins ? Object.values(pins.nodes).filter((n) => n.pinned).length : 0;
+  const pinnedCount =
+    (pins ? Object.values(pins.nodes).filter((n) => n.pinned).length : 0) + (pins?.labels ? Object.keys(pins.labels).length : 0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fixtureId, setFixtureId] = useState("");
@@ -379,7 +407,7 @@ export function App() {
                 <span className="tag">{source === "musterloesung" ? "Musterlösung" : "Entwurf aus Extraktion"}</span>
                 {model.kind === "edited" && <span className="tag">bearbeitet</span>}
               </h2>
-              <p className="muted">Kästen mit der Maus ziehen, um sie zu verschieben. Die Linien werden danach neu verlegt.</p>
+              <p className="muted">Kästen an einer freien Stelle ziehen, um sie zu verschieben (die Linien werden neu verlegt). Beschriftungen und Namen lassen sich einzeln ziehen.</p>
               <div
                 className="diagram"
                 ref={diagramRef}

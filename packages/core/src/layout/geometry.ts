@@ -32,6 +32,8 @@ export interface BoxGeom extends Rect {
   id: string;
   kind: BoxKind;
   label: TextBlock;
+  /** nur Marktsegment: Seite der hinteren Rechtecke – abgewandt von den Austauschen (Ü05 S. 20) */
+  stack?: "left" | "right";
 }
 
 export interface OvalGeom extends Rect {
