@@ -495,8 +495,10 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
       const join = ins.length >= 2;
       const k = Math.max(join ? ins.length : outs.length, 1);
       const leaves: Point[] = [];
-      for (let i = 0; i < k; i++) leaves.push({ x: p.x + (join ? -10 : 10) * f, y: p.y - ((k - 1) * 16) / 2 + i * 16 });
-      res.push({ id: n.id, type: n.type, x: p.x, y: p.y, root: { x: p.x + (join ? 10 : -10) * f, y: p.y }, leaves, join, flow });
+      // UND: Punkte direkt neben dem Balken (ohne Verbindungsstriche); ODER: kleiner Baum
+      const d = n.type === "and" ? 5 : 10;
+      for (let i = 0; i < k; i++) leaves.push({ x: p.x + (join ? -d : d) * f, y: p.y - ((k - 1) * 16) / 2 + i * 16 });
+      res.push({ id: n.id, type: n.type, x: p.x, y: p.y, root: { x: p.x + (join ? d : -d) * f, y: p.y }, leaves, join, flow });
     }
     return { nodes: res, bottom };
   };

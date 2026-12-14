@@ -54,8 +54,7 @@ function scenarioNode(s: ScenarioNodeGeom): string {
     const top = Math.min(...ys, s.y) - 7;
     const bot = Math.max(...ys, s.y) + 7;
     parts.push(line({ x: s.x, y: top }, { x: s.x, y: bot }, 2));
-    parts.push(line(s.root, { x: s.x, y: s.root.y }));
-    for (const l of s.leaves) parts.push(line({ x: s.x, y: l.y }, l), dot(l));
+    for (const l of s.leaves) parts.push(dot(l));
     parts.push(dot(s.root));
   } else {
     // OR: kleiner Baum – Wurzelpunkt, Verzweigungspunkt, Blätter
