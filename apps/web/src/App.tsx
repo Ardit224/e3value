@@ -5,6 +5,8 @@ import {
   buildTables,
   layoutModel,
   topLevelUnit,
+  straightenLayout,
+  type Geometry,
   type E3Layout,
   renderSvg,
   validateModel,
@@ -61,6 +63,7 @@ export function App() {
   // Layout-Ebene: verschobene (gepinnte) Kästen bleiben beim Neu-Layouten erhalten
   const [pins, setPins] = useState<E3Layout | undefined>(undefined);
   const [layout, setLayout] = useState<E3Layout | null>(null);
+  const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [history, setHistory] = useState<{ model: E3Model; pins: E3Layout | undefined }[]>([]);
   const [tab, setTab] = useState<"pruefung" | "bearbeiten">("pruefung");
   const diagramRef = useRef<HTMLDivElement>(null);
@@ -91,7 +94,8 @@ export function App() {
   // Beschriftungen: Text wandert direkt mit, beim Loslassen wird der Versatz in der Layout-Ebene gespeichert.
   type Drag =
     | { kind: "box"; unit: string; start: DOMPoint; ghost: SVGRectElement; box: { x: number; y: number; w: number; h: number } }
-    | { kind: "label"; id: string; start: DOMPoint; els: SVGElement[] };
+    | { kind: "label"; id: string; start: DOMPoint; els: SVGElement[] }
+    | { kind: "route"; id: string; seg: number; vertical: boolean; pts: { x: number; y: number }[]; start: DOMPoint; els: SVGElement[] };
   const drag = useRef<Drag | null>(null);
   function svgPoint(e: React.PointerEvent): DOMPoint | null {
     const el = diagramRef.current?.querySelector("svg");
@@ -113,7 +117,33 @@ export function App() {
     const svgEl = diagramRef.current?.querySelector("svg");
     if (!start || !svgEl) return;
     const labelId = (e.target as Element).closest("[data-label]")?.getAttribute("data-label");
-    if (labelId) {
+    const routeId = (e.target as Element).closest("[data-route]")?.getAttribute("data-route");
+    if (routeId && !labelId) {
+      // Linie: nächstgelegenen inneren Abschnitt quer zu seiner Richtung verschieben (Enden bleiben an den Pfeilen)
+      const els = [...svgEl.querySelectorAll<SVGElement>(`[data-route="${CSS.escape(routeId)}"]`)];
+      const pts = (els[0]?.getAttribute("points") ?? "")
+        .trim()
+        .split(/\s+/)
+        .map((xy) => xy.split(",").map(Number))
+        .map(([x, y]) => ({ x: x!, y: y! }));
+      let best = -1;
+      let bestDist = Infinity;
+      for (let k = 1; k + 2 <= pts.length - 1; k++) {
+        const a = pts[k]!;
+        const b = pts[k + 1]!;
+        const dist =
+          Math.abs(a.x - b.x) < 0.5
+            ? Math.abs(start.x - a.x) + Math.max(0, Math.min(a.y, b.y) - start.y, start.y - Math.max(a.y, b.y))
+            : Math.abs(start.y - a.y) + Math.max(0, Math.min(a.x, b.x) - start.x, start.x - Math.max(a.x, b.x));
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = k;
+        }
+      }
+      if (best < 0 || bestDist > 12) return; // Endabschnitte an den Pfeilen sind fest
+      const vertical = Math.abs(pts[best]!.x - pts[best + 1]!.x) < 0.5;
+      drag.current = { kind: "route", id: routeId, seg: best, vertical, pts, start, els };
+    } else if (labelId) {
       const els = [...svgEl.querySelectorAll<SVGElement>(`[data-label="${CSS.escape(labelId)}"]`)];
       drag.current = { kind: "label", id: labelId, start, els };
     } else {
@@ -143,6 +173,12 @@ export function App() {
     if (d.kind === "box") {
       d.ghost.setAttribute("x", String(d.box.x + dx));
       d.ghost.setAttribute("y", String(d.box.y + dy));
+    } else if (d.kind === "route") {
+      const moved = d.pts.map((p, i) =>
+        i === d.seg || i === d.seg + 1 ? (d.vertical ? { x: p.x + dx, y: p.y } : { x: p.x, y: p.y + dy }) : p,
+      );
+      const attr = moved.map((p) => `${p.x},${p.y}`).join(" ");
+      for (const el of d.els) el.setAttribute("points", attr);
     } else for (const el of d.els) el.setAttribute("transform", `translate(${dx} ${dy})`);
   }
   function onPointerUp(e: React.PointerEvent) {
@@ -156,18 +192,27 @@ export function App() {
     const dy = Math.round(p.y - d.start.y);
     if (Math.abs(dx) < 3 && Math.abs(dy) < 3) {
       if (d.kind === "label") for (const el of d.els) el.removeAttribute("transform");
+      if (d.kind === "route") for (const el of d.els) el.setAttribute("points", d.pts.map((p) => `${p.x},${p.y}`).join(" "));
       return;
     }
     const base = basePins(layout);
     if (d.kind === "box") {
       edit(model, { ...base, nodes: { ...base.nodes, [d.unit]: { ...d.box, x: d.box.x + dx, y: d.box.y + dy, pinned: true } } });
+    } else if (d.kind === "route") {
+      const prevEdge = base.edges[d.id];
+      const keep = prevEdge?.n === d.pts.length ? (prevEdge.offsets ?? []) : [];
+      const old = keep.find((o) => o.seg === d.seg)?.d ?? 0;
+      const offsets = [...keep.filter((o) => o.seg !== d.seg), { seg: d.seg, d: old + (d.vertical ? dx : dy) }];
+      edit(model, { ...base, edges: { ...base.edges, [d.id]: { bendPoints: prevEdge?.bendPoints ?? [], offsets, n: d.pts.length } } });
     } else {
       const old = base.labels?.[d.id] ?? { dx: 0, dy: 0 };
       edit(model, { ...base, labels: { ...(base.labels ?? {}), [d.id]: { dx: old.dx + dx, dy: old.dy + dy } } });
     }
   }
   const pinnedCount =
-    (pins ? Object.values(pins.nodes).filter((n) => n.pinned).length : 0) + (pins?.labels ? Object.keys(pins.labels).length : 0);
+    (pins ? Object.values(pins.nodes).filter((n) => n.pinned).length : 0) +
+    (pins?.labels ? Object.keys(pins.labels).length : 0) +
+    (pins ? Object.values(pins.edges).filter((e) => e.offsets?.length).length : 0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fixtureId, setFixtureId] = useState("");
@@ -246,6 +291,7 @@ export function App() {
         if (cancelled) return;
         setSvg(renderSvg(geometry, { title: model.title ?? "e³value-Modell" }));
         setLayout(layout);
+        setGeometry(geometry);
       })
       .catch((e) => !cancelled && setError(`Layout fehlgeschlagen: ${e}`));
     return () => {
@@ -407,7 +453,7 @@ export function App() {
                 <span className="tag">{source === "musterloesung" ? "Musterlösung" : "Entwurf aus Extraktion"}</span>
                 {model.kind === "edited" && <span className="tag">bearbeitet</span>}
               </h2>
-              <p className="muted">Kästen an einer freien Stelle ziehen, um sie zu verschieben (die Linien werden neu verlegt). Beschriftungen und Namen lassen sich einzeln ziehen.</p>
+              <p className="muted">Kästen an einer freien Stelle ziehen, um sie zu verschieben (die Linien werden neu verlegt). Beschriftungen, Namen und Linien (mittlere Abschnitte) lassen sich einzeln ziehen.</p>
               <div
                 className="diagram"
                 ref={diagramRef}
@@ -419,6 +465,14 @@ export function App() {
               <div className="row">
                 <button className="secondary" onClick={undo} disabled={!history.length}>
                   ↶ Rückgängig
+                </button>
+                <button
+                  className="secondary"
+                  title="Richtet die Kästen in der Höhe so aus, dass möglichst viele Linien gerade verlaufen"
+                  onClick={() => layout && geometry && edit(model, straightenLayout(model, { geometry, layout: basePins(layout) }))}
+                  disabled={!layout || !geometry}
+                >
+                  Angleichen
                 </button>
                 <button className="secondary" onClick={() => edit(model, undefined)} disabled={!pinnedCount}>
                   Layout zurücksetzen{pinnedCount ? ` (${pinnedCount} verschoben)` : ""}

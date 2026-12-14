@@ -796,6 +796,7 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
   }
   // Austausche
   const elkEdgeById = new Map((out.edges ?? []).map((e) => [e.id, e]));
+  const routeOffsets = new Map<string, { offsets: { seg: number; d: number }[]; n: number }>();
   const rerouteIdx = new Map<string, number>();
   const rerouteCount = new Map<string, number>();
   for (const e of model.exchanges) {
@@ -843,6 +844,36 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     }
     pts = simplify(pts);
     if (!labelPos) labelPos = labelOnLongest(pts);
+    // manuell verschobene Abschnitte (nur innere Abschnitte; die Enden bleiben an den Pfeilen)
+    const prevEdge = opts.previous?.edges[e.id];
+    let applied: { seg: number; d: number }[] | undefined;
+    if (prevEdge?.offsets?.length && prevEdge.n === pts.length) {
+      applied = [];
+      pts = pts.map((p) => ({ ...p }));
+      for (const o of prevEdge.offsets) {
+        const k = o.seg;
+        if (k < 1 || k + 2 > pts.length - 1) continue;
+        const p = pts[k]!;
+        const q = pts[k + 1]!;
+        const vertical = Math.abs(p.x - q.x) < 0.5;
+        const lp: Point = labelPos.p;
+        const onSeg = vertical
+          ? Math.abs(lp.x - p.x) < 16 && lp.y >= Math.min(p.y, q.y) - 16 && lp.y <= Math.max(p.y, q.y) + 16
+          : Math.abs(lp.y - p.y) < 16 && lp.x >= Math.min(p.x, q.x) - 16 && lp.x <= Math.max(p.x, q.x) + 16;
+        if (vertical) {
+          p.x += o.d;
+          q.x += o.d;
+          if (onSeg) labelPos = { ...labelPos, p: { x: lp.x + o.d, y: lp.y } };
+        } else {
+          p.y += o.d;
+          q.y += o.d;
+          if (onSeg) labelPos = { ...labelPos, p: { x: lp.x, y: lp.y + o.d } };
+        }
+        applied.push(o);
+      }
+      if (!applied.length) applied = undefined;
+    }
+    if (applied) routeOffsets.set(e.id, { offsets: applied, n: pts.length });
     geometry.exchanges.push({
       id: e.id,
       points: pts,
@@ -943,7 +974,10 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     const sameSide = (ix.interfacesByOwner.get(owner) ?? []).filter((j) => ifaceSide.get(j.id) === ifaceSide.get(i.id));
     layout.interfaces[i.id] = { side: ifaceSide.get(i.id)!, order: sameSide.indexOf(i), pinned: false };
   }
-  for (const ex of geometry.exchanges) layout.edges[ex.id] = { bendPoints: ex.points.slice(1, -1) };
+  for (const ex of geometry.exchanges) {
+    const ro = routeOffsets.get(ex.id);
+    layout.edges[ex.id] = { bendPoints: ex.points.slice(1, -1), ...(ro ?? {}) };
+  }
   if (Object.keys(keptLabels).length) layout.labels = keptLabels;
   return { geometry, layout };
 }

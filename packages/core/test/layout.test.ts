@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { fixtureIds, loadFixture } from "./fixtures.js";
 import { layoutModel, type LayoutResult } from "../src/layout/layout.js";
+import { straightenLayout } from "../src/layout/straighten.js";
 import { wrapText, arialMeasurer } from "../src/layout/text.js";
 import { renderSvg } from "../src/render/svg.js";
 import { E3Layout } from "../src/schema/layout.js";
@@ -232,5 +233,73 @@ describe("verschobene Beschriftungen", () => {
     const svg = renderSvg(third.geometry);
     expect(svg).toContain(`data-label="${ex.id}"`);
     expect(E3Layout.safeParse(third.layout).success).toBe(true);
+  });
+});
+
+describe("verschobene Linienabschnitte", () => {
+  it("innerer Abschnitt wird quer versetzt, Enden bleiben an den Pfeilen, Versatz bleibt beim Neu-Layout", async () => {
+    for (const id of fixtureIds()) {
+      const m = loadFixture(id);
+      const first = await layoutModel(m);
+      const ex = first.geometry.exchanges.find((e) => e.points.length >= 4);
+      if (!ex) continue;
+      const seg = 1;
+      const a = ex.points[seg]!;
+      const b = ex.points[seg + 1]!;
+      const vertical = Math.abs(a.x - b.x) < 0.5;
+      const prev = { ...first.layout, edges: { ...first.layout.edges, [ex.id]: { bendPoints: [], offsets: [{ seg, d: 25 }], n: ex.points.length } } };
+      const second = await layoutModel(m, { previous: prev });
+      const ex2 = second.geometry.exchanges.find((e) => e.id === ex.id)!;
+      expect(ex2.points[0], id).toEqual(ex.points[0]);
+      expect(ex2.points.at(-1), id).toEqual(ex.points.at(-1));
+      if (vertical) expect(ex2.points[seg]!.x, id).toBe(a.x + 25);
+      else expect(ex2.points[seg]!.y, id).toBe(a.y + 25);
+      expect(axisParallel(ex2.points), id).toBe(true);
+      expect(second.layout.edges[ex.id]!.offsets, id).toEqual([{ seg, d: 25 }]);
+      expect(E3Layout.safeParse(second.layout).success, id).toBe(true);
+      // andere Punktzahl (Linie hat sich grundlegend geändert): Versatz wird verworfen
+      const stale = { ...first.layout, edges: { ...first.layout.edges, [ex.id]: { bendPoints: [], offsets: [{ seg, d: 25 }], n: 99 } } };
+      const third = await layoutModel(m, { previous: stale });
+      expect(third.geometry.exchanges.find((e) => e.id === ex.id)!.points, id).toEqual(ex.points);
+      return;
+    }
+    throw new Error("keine Linie mit innerem Abschnitt gefunden");
+  });
+
+  it("SVG: Linien von Pfeil zu Pfeil über dem Oval, Pfeile darüber", async () => {
+    const { geometry } = await layoutModel(loadFixture("logistik"));
+    const svg = renderSvg(geometry);
+    const iOval = svg.indexOf('<g id="interfaces">');
+    const iLines = svg.indexOf('<g id="exchanges"');
+    const iPorts = svg.indexOf('<g id="ports">');
+    expect(iOval).toBeLessThan(iLines);
+    expect(iLines).toBeLessThan(iPorts);
+  });
+});
+
+describe("Angleichen", () => {
+  const straight = (pts: Point[]) => pts.length <= 4 && new Set(pts.map((p) => Math.round(p.y))).size === 1;
+  it("macht Linien gerade, ohne dass sich Kästen überdecken; Kästen bewegen sich nur senkrecht", async () => {
+    let before = 0;
+    let after = 0;
+    for (const id of fixtureIds()) {
+      const m = loadFixture(id);
+      const r = await layoutModel(m);
+      const l = straightenLayout(m, r);
+      const r2 = await layoutModel(m, { previous: l });
+      before += r.geometry.exchanges.filter((e) => straight(e.points)).length;
+      after += r2.geometry.exchanges.filter((e) => straight(e.points)).length;
+      const top = r2.geometry.boxes.filter((b) => b.kind !== "activity" && l.nodes[b.id]?.pinned);
+      for (const b of top) expect(b.x, `${id}/${b.id}`).toBe(r.geometry.boxes.find((x) => x.id === b.id)!.x);
+      for (let i = 0; i < top.length; i++)
+        for (let j = i + 1; j < top.length; j++) {
+          const a = top[i]!;
+          const c = top[j]!;
+          const ov = a.x < c.x + c.w && c.x < a.x + a.w && a.y < c.y + c.h && c.y < a.y + a.h;
+          expect(ov, `${id}: ${a.id} / ${c.id}`).toBe(false);
+        }
+      for (const e of r2.geometry.exchanges) expect(axisParallel(e.points), `${id}/${e.id}`).toBe(true);
+    }
+    expect(after).toBeGreaterThan(before * 3);
   });
 });

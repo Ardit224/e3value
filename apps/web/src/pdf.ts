@@ -13,6 +13,7 @@ export async function makePdf(svg: string, title: string): Promise<jsPDF> {
   try {
     const el = host.querySelector("svg");
     if (!el) throw new Error("Kein Diagramm vorhanden.");
+    for (const hit of el.querySelectorAll(".exchange-hit")) hit.remove();
     const [, , w, h] = (el.getAttribute("viewBox") ?? "").split(/\s+/).map(Number);
     if (!w || !h) throw new Error("Diagrammgröße unbekannt.");
 

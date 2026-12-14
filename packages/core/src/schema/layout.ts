@@ -24,8 +24,14 @@ export const InterfaceLayout = z.strictObject({
   pinned: z.boolean().default(false),
 });
 
+/** manuell verschobener Linienabschnitt: Abschnitt seg (0 = am Start-Port) um d quer zu seiner Richtung versetzt */
+export const SegmentOffset = z.strictObject({ seg: z.number().int().nonnegative(), d: z.number() });
+
 export const EdgeLayout = z.strictObject({
   bendPoints: z.array(LayoutPoint).default([]),
+  /** Versätze gelten nur, solange die berechnete Linie dieselbe Punktzahl n hat (sonst verworfen) */
+  offsets: z.array(SegmentOffset).optional(),
+  n: z.number().int().optional(),
 });
 
 /** manuell verschobene Beschriftung: Versatz zur berechneten Position (bleibt beim Neu-Layout erhalten) */

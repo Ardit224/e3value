@@ -95,18 +95,23 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
   }
   out.push(`</g>`);
 
-  // Austausche und Ketten-Verbindungen (unter den Ovalen)
-  out.push(`<g id="exchanges" fill="none" stroke="#000" stroke-width="1">`);
-  for (const l of g.portLinks) out.push(`<polyline class="portlink" points="${pts(l.points)}"/>`);
-  for (const e of g.exchanges) out.push(`<polyline class="exchange" data-id="${esc(e.id)}" points="${pts(e.points)}"/>`);
-  out.push(`</g>`);
-
-  // Schnittstellen und Ports
+  // Reihenfolge wie auf den Folien (Ü05 S. 16): Oval – durchgezogene Linie bis zum Pfeil – Pfeil darüber
   out.push(`<g id="interfaces">`);
   for (const o of g.ovals) {
     const r = Math.min(o.w, o.h) / 2;
     out.push(`<rect class="interface" data-id="${esc(o.id)}" x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" rx="${n(r)}" fill="${COLORS.iface}" stroke="#000" stroke-width="1.2"/>`);
   }
+  out.push(`</g>`);
+
+  out.push(`<g id="exchanges" fill="none" stroke="#000" stroke-width="1">`);
+  for (const l of g.portLinks) out.push(`<polyline class="portlink" points="${pts(l.points)}"/>`);
+  for (const e of g.exchanges) out.push(`<polyline class="exchange" data-route="${esc(e.id)}" points="${pts(e.points)}"/>`);
+  // unsichtbare, breitere Greiffläche zum Verschieben der Linien in der Oberfläche (beim PDF-Export entfernt)
+  for (const e of g.exchanges)
+    out.push(`<polyline class="exchange-hit" data-route="${esc(e.id)}" points="${pts(e.points)}" stroke-opacity="0" stroke-width="9"/>`);
+  out.push(`</g>`);
+
+  out.push(`<g id="ports">`);
   for (const p of g.ports) out.push(triangle(p));
   out.push(`</g>`);
 

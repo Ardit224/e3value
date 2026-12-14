@@ -13,3 +13,4 @@ export * from "./extract/schema.js";
 export * from "./extract/normalize.js";
 export * from "./extract/fromModel.js";
 export * from "./edit/edit.js";
+export * from "./layout/straighten.js";

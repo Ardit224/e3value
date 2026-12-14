@@ -26,6 +26,8 @@ Die Prüfung, das Diagramm und die Tabellen laufen lokal. Im Chat gibt es keine 
 
 ## Entwurf nachbearbeiten
 
+- **Angleichen:** richtet die Kästen nur in der Höhe so aus, dass möglichst viele Linien gerade verlaufen (ohne dass sich Kästen überdecken). Danach lässt sich weiter von Hand verschieben; Rückgängig hebt es auf.
+- **Linien verschieben:** einen mittleren Abschnitt einer Austauschlinie anfassen und quer ziehen, z. B. um überlappende Linien zu trennen. Die Enden bleiben an den Pfeilen; ändert sich der Verlauf grundlegend (z. B. durch Verschieben eines Kastens), wird der Versatz verworfen.
 - **Beschriftungen verschieben:** Linienbeschriftungen und die Namen von Akteuren und Aktivitäten einzeln mit der Maus ziehen; der Versatz bleibt erhalten, auch wenn der Kasten später verschoben wird.
 - **Verschieben:** Kästen im Diagramm mit der Maus ziehen. (an einer freien Stelle anfassen) Verschobene Kästen bleiben bei jeder weiteren Änderung an ihrer Stelle; „Layout zurücksetzen“ hebt das auf.
 - **Bearbeiten** (Reiter neben „Prüfung“): Namen ändern (Enter übernimmt), Akteur ↔ Marktsegment umschalten, Akteure, Aktivitäten, Wertobjekte und Austausche löschen (abhängige Elemente werden mitgelöscht). Die Prüfung läuft danach sofort neu.

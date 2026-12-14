@@ -46,3 +46,5 @@ button.del:hover { background: #fdecec; border-color: #e3a1a1; }
 .diagram svg text { pointer-events: none; }
 .diagram svg text[data-label]:not(.label-halo) { pointer-events: auto; cursor: move; }
 .diagram svg text[data-label]:not(.label-halo):hover { fill: #2864c8; }
+.diagram svg polyline.exchange-hit { pointer-events: stroke; cursor: move; }
+.diagram svg polyline.exchange-hit:hover { stroke-opacity: 0.15; stroke: #2864c8; }
