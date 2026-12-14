@@ -1,0 +1,541 @@
+{
+  "id": "geschenkportal",
+  "formatVersion": "fixture-v0",
+  "title": "Das GeschenkPortal",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_5/WS2627_Ü05_E3_Operatoren.pdf",
+    "textPages": [
+      19
+    ],
+    "solutionPages": [
+      20
+    ],
+    "task": "5.2"
+  },
+  "actors": [
+    {
+      "id": "a_kaeufer_kunden",
+      "name": "Käufer/Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_geschenkportal",
+      "name": "GeschenkPortal",
+      "kind": "actor"
+    },
+    {
+      "id": "a_spielwarenhaendler",
+      "name": "Spielwarenhändler",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_buchhaendler",
+      "name": "Buchhändler",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_verpackungsservice",
+      "name": "Verpackungsservice",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_geschenke_besorgen",
+      "name": "Geschenke besorgen",
+      "owner": "a_kaeufer_kunden"
+    },
+    {
+      "id": "va_bestellung_abwickeln",
+      "name": "Bestellung abwickeln",
+      "owner": "a_geschenkportal"
+    },
+    {
+      "id": "va_spielwaren_verkaufen",
+      "name": "Spielwaren verkaufen",
+      "owner": "a_spielwarenhaendler"
+    },
+    {
+      "id": "va_buecher_verkaufen",
+      "name": "Bücher verkaufen",
+      "owner": "a_buchhaendler"
+    },
+    {
+      "id": "va_geschenke_verpacken",
+      "name": "Geschenke verpacken",
+      "owner": "a_verpackungsservice"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_geschenk",
+      "name": "Geschenk"
+    },
+    {
+      "id": "vo_spielzeug",
+      "name": "Spielzeug"
+    },
+    {
+      "id": "vo_buch",
+      "name": "Buch"
+    },
+    {
+      "id": "vo_verpackungsleistung",
+      "name": "Verpackungsleistung"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kaeufer_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_geschenk"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_geschenke_besorgen",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_geschenk"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_geschenkportal",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_geschenk"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_bestellung_abwickeln",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_geschenk"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_geschenkportal",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_spielzeug"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_bestellung_abwickeln",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_spielzeug"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_spielwarenhaendler",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_spielzeug"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_spielwaren_verkaufen",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_spielzeug"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_geschenkportal",
+      "ports": [
+        {
+          "id": "vp17",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp18",
+          "direction": "in",
+          "valueObject": "vo_buch"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_bestellung_abwickeln",
+      "ports": [
+        {
+          "id": "vp19",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp20",
+          "direction": "in",
+          "valueObject": "vo_buch"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_buchhaendler",
+      "ports": [
+        {
+          "id": "vp21",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp22",
+          "direction": "out",
+          "valueObject": "vo_buch"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_buecher_verkaufen",
+      "ports": [
+        {
+          "id": "vp23",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp24",
+          "direction": "out",
+          "valueObject": "vo_buch"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "a_kaeufer_kunden",
+      "ports": [
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_verpackungsleistung"
+        }
+      ]
+    },
+    {
+      "id": "vi14",
+      "owner": "va_geschenke_besorgen",
+      "ports": [
+        {
+          "id": "vp27",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp28",
+          "direction": "in",
+          "valueObject": "vo_verpackungsleistung"
+        }
+      ]
+    },
+    {
+      "id": "vi15",
+      "owner": "a_verpackungsservice",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_verpackungsleistung"
+        }
+      ]
+    },
+    {
+      "id": "vi16",
+      "owner": "va_geschenke_verpacken",
+      "ports": [
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_verpackungsleistung"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp19"
+    },
+    {
+      "outer": "vp18",
+      "inner": "vp20"
+    },
+    {
+      "outer": "vp21",
+      "inner": "vp23"
+    },
+    {
+      "outer": "vp22",
+      "inner": "vp24"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp26",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp31"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp32"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_geschenk"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp13",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp10",
+      "valueObject": "vo_spielzeug"
+    },
+    {
+      "id": "ve5",
+      "from": "vp17",
+      "to": "vp21",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve6",
+      "from": "vp22",
+      "to": "vp18",
+      "valueObject": "vo_buch"
+    },
+    {
+      "id": "ve7",
+      "from": "vp25",
+      "to": "vp29",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve8",
+      "from": "vp30",
+      "to": "vp26",
+      "valueObject": "vo_verpackungsleistung"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_geschenke_besorgen"
+      },
+      {
+        "id": "sn2",
+        "type": "and",
+        "owner": "va_geschenke_besorgen",
+        "note": "'bei jedem Geschenkkauf zusätzlich' → AND"
+      },
+      {
+        "id": "sn3",
+        "type": "or",
+        "owner": "va_bestellung_abwickeln",
+        "note": "'entweder … oder' → OR (exklusiv)"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_spielwaren_verkaufen"
+      },
+      {
+        "id": "sn5",
+        "type": "stop",
+        "owner": "va_buecher_verkaufen"
+      },
+      {
+        "id": "sn6",
+        "type": "stop",
+        "owner": "va_geschenke_verpacken"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "sn2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi14"
+      },
+      {
+        "from": "vi4",
+        "to": "sn3"
+      },
+      {
+        "from": "sn3",
+        "to": "vi6"
+      },
+      {
+        "from": "sn3",
+        "to": "vi10"
+      },
+      {
+        "from": "vi8",
+        "to": "sn4"
+      },
+      {
+        "from": "vi12",
+        "to": "sn5"
+      },
+      {
+        "from": "vi16",
+        "to": "sn6"
+      }
+    ]
+  },
+  "interpretations": []
+}

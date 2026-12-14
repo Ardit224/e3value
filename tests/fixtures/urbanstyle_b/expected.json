@@ -1,0 +1,241 @@
+{
+  "id": "urbanstyle_b",
+  "formatVersion": "fixture-v0",
+  "title": "UrbanStyle (Insourcing)",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      19
+    ],
+    "solutionPages": [
+      22,
+      23
+    ],
+    "task": "3.2 (b)"
+  },
+  "variant": "(b) Insourcing",
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_urbanstyle",
+      "name": "UrbanStyle",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_online_shopping",
+      "name": "Online Shopping",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_kundenservice_anbieten",
+      "name": "Kundenservice anbieten",
+      "owner": "a_urbanstyle"
+    },
+    {
+      "id": "va_ki_agenten_betreiben_hosten",
+      "name": "KI-Agenten betreiben & hosten",
+      "owner": "a_urbanstyle"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_anfragen",
+      "name": "Anfragen"
+    },
+    {
+      "id": "vo_antwort",
+      "name": "Antwort"
+    },
+    {
+      "id": "vo_budget",
+      "name": "Budget"
+    },
+    {
+      "id": "vo_empfehlung",
+      "name": "Empfehlung"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_online_shopping",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_urbanstyle",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_kundenservice_anbieten",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "va_kundenservice_anbieten",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_budget"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_empfehlung"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_ki_agenten_betreiben_hosten",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_budget"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_empfehlung"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_anfragen"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_antwort"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp11",
+      "valueObject": "vo_budget"
+    },
+    {
+      "id": "ve4",
+      "from": "vp12",
+      "to": "vp10",
+      "valueObject": "vo_empfehlung"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_online_shopping"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_ki_agenten_betreiben_hosten"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi5"
+      },
+      {
+        "from": "vi6",
+        "to": "sn2"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "va_ki_agenten_betreiben_hosten",
+      "note": "Insourcing = interner Austausch Budget/Empfehlung zwischen zwei Aktivitäten von UrbanStyle (D2)."
+    }
+  ]
+}

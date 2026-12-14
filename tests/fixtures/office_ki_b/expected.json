@@ -1,0 +1,342 @@
+{
+  "id": "office_ki_b",
+  "formatVersion": "fixture-v0",
+  "title": "Microsoft Office mit KI (Partnership & Supply-Side Bundling)",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      27
+    ],
+    "solutionPages": [
+      29
+    ],
+    "task": "3.4 (b)"
+  },
+  "variant": "(b) Partnership & Supply-Side Bundling",
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_ki_unternehmen",
+      "name": "KI-Unternehmen",
+      "kind": "actor"
+    },
+    {
+      "id": "a_microsoft_office",
+      "name": "Microsoft Office",
+      "kind": "actor"
+    },
+    {
+      "id": "a_office_ki_partnerschaft",
+      "name": "Office-KI-Partnerschaft",
+      "kind": "compositeActor",
+      "members": [
+        "a_ki_unternehmen",
+        "a_microsoft_office"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_ki_plugin_nutzen",
+      "name": "KI-Plugin nutzen",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_ki_inferenz_bereitstellen",
+      "name": "KI-Inferenz bereitstellen",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_programme_anbieten",
+      "name": "Programme anbieten",
+      "owner": "a_microsoft_office"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_abonnement_geld",
+      "name": "Abonnement",
+      "category": "Geld"
+    },
+    {
+      "id": "vo_ki_plugin_software",
+      "name": "KI-Plugin",
+      "category": "Software"
+    },
+    {
+      "id": "vo_programm_software",
+      "name": "Programm",
+      "category": "Software"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_ki_plugin_software"
+        },
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_programm_software"
+        }
+      ],
+      "bundling": "customer"
+    },
+    {
+      "id": "vi2",
+      "owner": "va_ki_plugin_nutzen",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "out",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "in",
+          "valueObject": "vo_ki_plugin_software"
+        },
+        {
+          "id": "vp7",
+          "direction": "out",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp8",
+          "direction": "in",
+          "valueObject": "vo_programm_software"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "in",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp10",
+          "direction": "out",
+          "valueObject": "vo_ki_plugin_software"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_ki_inferenz_bereitstellen",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_ki_plugin_software"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_microsoft_office",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_programm_software"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_programme_anbieten",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_programm_software"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_office_ki_partnerschaft",
+      "ports": [
+        {
+          "id": "vp17",
+          "direction": "in",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp18",
+          "direction": "out",
+          "valueObject": "vo_ki_plugin_software"
+        },
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_abonnement_geld"
+        },
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_programm_software"
+        }
+      ],
+      "bundling": "supply"
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp5"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp6"
+    },
+    {
+      "outer": "vp3",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp4",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp9"
+    },
+    {
+      "outer": "vp18",
+      "inner": "vp10"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp13"
+    },
+    {
+      "outer": "vp20",
+      "inner": "vp14"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp17",
+      "valueObject": "vo_abonnement_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp18",
+      "to": "vp2",
+      "valueObject": "vo_ki_plugin_software"
+    },
+    {
+      "id": "ve3",
+      "from": "vp3",
+      "to": "vp19",
+      "valueObject": "vo_abonnement_geld"
+    },
+    {
+      "id": "ve4",
+      "from": "vp20",
+      "to": "vp4",
+      "valueObject": "vo_programm_software"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_ki_plugin_nutzen"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_ki_inferenz_bereitstellen"
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_programme_anbieten"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "sn2"
+      },
+      {
+        "from": "vi6",
+        "to": "sn3"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "vi7",
+      "note": "Bündel-Schnittstelle des Composite Actors. Die Ports sind mit den Akteur-Schnittstellen der Mitglieder verbunden (portLinks Composite → Mitglied)."
+    },
+    {
+      "element": "scenario",
+      "note": "Der Pfad verzweigt nicht über einen Operator. Er erreicht beide Anbieter, weil die Kunden-Schnittstelle Austausche mit beiden hat."
+    }
+  ]
+}

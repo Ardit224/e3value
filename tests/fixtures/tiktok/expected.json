@@ -1,0 +1,526 @@
+{
+  "id": "tiktok",
+  "formatVersion": "fixture-v0",
+  "title": "TikTok mit Creative-Economy und Werbeeinnahmen",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_2/WS2627_Ü02_Basic_E3_Value_2_2.pdf",
+    "textPages": [
+      28
+    ],
+    "solutionPages": [
+      29,
+      30
+    ],
+    "task": "2.2"
+  },
+  "actors": [
+    {
+      "id": "a_nutzer",
+      "name": "Nutzer",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_tiktok",
+      "name": "TikTok",
+      "kind": "actor"
+    },
+    {
+      "id": "a_content_creator",
+      "name": "Content Creator",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_werbekunden",
+      "name": "Werbekunden",
+      "kind": "marketSegment"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_inhalte_konsumieren",
+      "name": "Inhalte konsumieren",
+      "owner": "a_nutzer"
+    },
+    {
+      "id": "va_plattform_betreiben",
+      "name": "Plattform betreiben",
+      "owner": "a_tiktok"
+    },
+    {
+      "id": "va_ki_algorithmus_verwenden",
+      "name": "KI-Algorithmus verwenden",
+      "owner": "a_tiktok"
+    },
+    {
+      "id": "va_content_produzieren",
+      "name": "Content produzieren",
+      "owner": "a_content_creator"
+    },
+    {
+      "id": "va_werbung_schalten",
+      "name": "Werbung schalten",
+      "owner": "a_werbekunden"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_nutzerdaten",
+      "name": "Nutzerdaten"
+    },
+    {
+      "id": "vo_content",
+      "name": "Content"
+    },
+    {
+      "id": "vo_beteiligung_an_werbeumsatz",
+      "name": "Beteiligung an Werbeumsatz"
+    },
+    {
+      "id": "vo_reichweite",
+      "name": "Reichweite"
+    },
+    {
+      "id": "vo_inhalte",
+      "name": "Inhalte"
+    },
+    {
+      "id": "vo_empfehlung",
+      "name": "Empfehlung"
+    },
+    {
+      "id": "vo_uploads",
+      "name": "Uploads"
+    },
+    {
+      "id": "vo_werbeplatzierung",
+      "name": "Werbeplatzierung"
+    },
+    {
+      "id": "vo_werbebudget",
+      "name": "Werbebudget"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_nutzer",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_content"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_inhalte_konsumieren",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_content"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_tiktok",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_content"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_plattform_betreiben",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_content"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_tiktok",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_beteiligung_an_werbeumsatz"
+        },
+        {
+          "id": "vp10",
+          "direction": "out",
+          "valueObject": "vo_reichweite"
+        },
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_inhalte"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_plattform_betreiben",
+      "ports": [
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_beteiligung_an_werbeumsatz"
+        },
+        {
+          "id": "vp13",
+          "direction": "out",
+          "valueObject": "vo_reichweite"
+        },
+        {
+          "id": "vp14",
+          "direction": "in",
+          "valueObject": "vo_inhalte"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_content_creator",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_beteiligung_an_werbeumsatz"
+        },
+        {
+          "id": "vp16",
+          "direction": "in",
+          "valueObject": "vo_reichweite"
+        },
+        {
+          "id": "vp17",
+          "direction": "out",
+          "valueObject": "vo_inhalte"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_content_produzieren",
+      "ports": [
+        {
+          "id": "vp18",
+          "direction": "in",
+          "valueObject": "vo_beteiligung_an_werbeumsatz"
+        },
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_reichweite"
+        },
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_inhalte"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "va_plattform_betreiben",
+      "ports": [
+        {
+          "id": "vp21",
+          "direction": "in",
+          "valueObject": "vo_empfehlung"
+        },
+        {
+          "id": "vp22",
+          "direction": "out",
+          "valueObject": "vo_uploads"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_ki_algorithmus_verwenden",
+      "ports": [
+        {
+          "id": "vp23",
+          "direction": "out",
+          "valueObject": "vo_empfehlung"
+        },
+        {
+          "id": "vp24",
+          "direction": "in",
+          "valueObject": "vo_uploads"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_tiktok",
+      "ports": [
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_werbeplatzierung"
+        },
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_werbebudget"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_ki_algorithmus_verwenden",
+      "ports": [
+        {
+          "id": "vp27",
+          "direction": "out",
+          "valueObject": "vo_werbeplatzierung"
+        },
+        {
+          "id": "vp28",
+          "direction": "in",
+          "valueObject": "vo_werbebudget"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "a_werbekunden",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "in",
+          "valueObject": "vo_werbeplatzierung"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_werbebudget"
+        }
+      ]
+    },
+    {
+      "id": "vi14",
+      "owner": "va_werbung_schalten",
+      "ports": [
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_werbeplatzierung"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_werbebudget"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp13"
+    },
+    {
+      "outer": "vp11",
+      "inner": "vp14"
+    },
+    {
+      "outer": "vp15",
+      "inner": "vp18"
+    },
+    {
+      "outer": "vp16",
+      "inner": "vp19"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp20"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp26",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp31"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp32"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_nutzerdaten"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_content"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp15",
+      "valueObject": "vo_beteiligung_an_werbeumsatz"
+    },
+    {
+      "id": "ve4",
+      "from": "vp10",
+      "to": "vp16",
+      "valueObject": "vo_reichweite"
+    },
+    {
+      "id": "ve5",
+      "from": "vp17",
+      "to": "vp11",
+      "valueObject": "vo_inhalte"
+    },
+    {
+      "id": "ve6",
+      "from": "vp23",
+      "to": "vp21",
+      "valueObject": "vo_empfehlung"
+    },
+    {
+      "id": "ve7",
+      "from": "vp22",
+      "to": "vp24",
+      "valueObject": "vo_uploads"
+    },
+    {
+      "id": "ve8",
+      "from": "vp25",
+      "to": "vp29",
+      "valueObject": "vo_werbeplatzierung"
+    },
+    {
+      "id": "ve9",
+      "from": "vp30",
+      "to": "vp26",
+      "valueObject": "vo_werbebudget"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_inhalte_konsumieren"
+      },
+      {
+        "id": "sn2",
+        "type": "and",
+        "owner": "va_plattform_betreiben",
+        "implicit": true,
+        "note": "Folie: T-Verzweigung des Pfads ohne AND-Symbol (D1)."
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_content_produzieren"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_werbung_schalten"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "sn2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi6"
+      },
+      {
+        "from": "sn2",
+        "to": "vi9"
+      },
+      {
+        "from": "vi10",
+        "to": "vi12"
+      },
+      {
+        "from": "vi8",
+        "to": "sn3"
+      },
+      {
+        "from": "vi14",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "vo_nutzerdaten",
+      "note": "Die im Text genannte 'Aufmerksamkeit' ist nicht als eigenes Wertobjekt modelliert."
+    }
+  ]
+}

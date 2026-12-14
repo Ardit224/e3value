@@ -1,0 +1,172 @@
+{
+  "id": "baeckerei",
+  "formatVersion": "fixture-v0",
+  "title": "Bäckerei (Einführungsbeispiel)",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_1/WS2627_Ü01_Basic_E3_Value_1_2.pdf",
+    "textPages": [
+      25
+    ],
+    "solutionPages": [
+      36
+    ]
+  },
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_baeckerei",
+      "name": "Bäckerei",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_essen",
+      "name": "essen",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_backen",
+      "name": "backen",
+      "owner": "a_baeckerei"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_brot",
+      "name": "Brot"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_brot"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_essen",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_brot"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_baeckerei",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_brot"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_backen",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_brot"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_brot"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_essen"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_backen"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "sn2"
+      }
+    ]
+  },
+  "interpretations": []
+}

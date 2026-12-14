@@ -1,0 +1,243 @@
+{
+  "id": "auto_beidseitig",
+  "formatVersion": "fixture-v0",
+  "title": "Automobilhersteller: Bundling auf beiden Seiten",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      12
+    ],
+    "solutionPages": [
+      12
+    ]
+  },
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_automobilhersteller",
+      "name": "Automobilhersteller",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_auto_herstellen",
+      "name": "Auto herstellen",
+      "owner": "a_automobilhersteller"
+    },
+    {
+      "id": "va_daten_auswerten",
+      "name": "Daten auswerten",
+      "owner": "a_automobilhersteller"
+    },
+    {
+      "id": "va_digitalisiertes_auto_nutzen",
+      "name": "digitalisiertes Auto nutzen",
+      "owner": "a_kunden"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_auto",
+      "name": "Auto"
+    },
+    {
+      "id": "vo_daten",
+      "name": "Daten"
+    },
+    {
+      "id": "vo_analyse",
+      "name": "Analyse"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_auto"
+        },
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_analyse"
+        }
+      ],
+      "bundling": "customer"
+    },
+    {
+      "id": "vi2",
+      "owner": "va_digitalisiertes_auto_nutzen",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "in",
+          "valueObject": "vo_auto"
+        },
+        {
+          "id": "vp7",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp8",
+          "direction": "in",
+          "valueObject": "vo_analyse"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_automobilhersteller",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp10",
+          "direction": "out",
+          "valueObject": "vo_auto"
+        },
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_analyse"
+        }
+      ],
+      "bundling": "supply"
+    },
+    {
+      "id": "vi4",
+      "owner": "va_auto_herstellen",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_auto"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "va_daten_auswerten",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_analyse"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp5"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp6"
+    },
+    {
+      "outer": "vp3",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp4",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp13"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp14"
+    },
+    {
+      "outer": "vp11",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp12",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp9",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp10",
+      "to": "vp2",
+      "valueObject": "vo_auto"
+    },
+    {
+      "id": "ve3",
+      "from": "vp3",
+      "to": "vp11",
+      "valueObject": "vo_daten"
+    },
+    {
+      "id": "ve4",
+      "from": "vp12",
+      "to": "vp4",
+      "valueObject": "vo_analyse"
+    }
+  ],
+  "scenario": null,
+  "interpretations": [
+    {
+      "element": "scenario",
+      "note": "Lehrbeispiel ohne Stimuli und ohne Pfad."
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "id": "mcflurry",
+  "formatVersion": "fixture-v0",
+  "title": "McFlurry x Saure Drachenzungen (Partnership)",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      24
+    ],
+    "solutionPages": [
+      25,
+      26
+    ],
+    "task": "3.3"
+  },
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_mcdonald_s",
+      "name": "McDonald's",
+      "kind": "actor"
+    },
+    {
+      "id": "a_hitschler",
+      "name": "Hitschler",
+      "kind": "actor"
+    },
+    {
+      "id": "a_mcflurry_kooperation",
+      "name": "McFlurry Kooperation",
+      "kind": "compositeActor",
+      "members": [
+        "a_mcdonald_s",
+        "a_hitschler"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_mcflurry_kaufen",
+      "name": "McFlurry kaufen",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_mcflurry_anbieten",
+      "name": "McFlurry anbieten",
+      "owner": "a_mcdonald_s"
+    },
+    {
+      "id": "va_drachenzungen_herstellen",
+      "name": "Drachenzungen herstellen",
+      "owner": "a_hitschler"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_kaufpreis_geld",
+      "name": "Kaufpreis",
+      "category": "Geld"
+    },
+    {
+      "id": "vo_mcflurry_drachenzungen_produkt",
+      "name": "McFlurry Drachenzungen",
+      "category": "Produkt"
+    },
+    {
+      "id": "vo_drachen_zungen_zutat",
+      "name": "Drachen-Zungen",
+      "category": "Zutat"
+    },
+    {
+      "id": "vo_revenue_geld",
+      "name": "Revenue",
+      "category": "Geld"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_kaufpreis_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_mcflurry_drachenzungen_produkt"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_mcflurry_kaufen",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_kaufpreis_geld"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_mcflurry_drachenzungen_produkt"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_mcdonald_s",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_kaufpreis_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_mcflurry_drachenzungen_produkt"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_mcflurry_anbieten",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_kaufpreis_geld"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_mcflurry_drachenzungen_produkt"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_mcdonald_s",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "in",
+          "valueObject": "vo_drachen_zungen_zutat"
+        },
+        {
+          "id": "vp10",
+          "direction": "out",
+          "valueObject": "vo_revenue_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_mcflurry_anbieten",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_drachen_zungen_zutat"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_revenue_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_hitschler",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "out",
+          "valueObject": "vo_drachen_zungen_zutat"
+        },
+        {
+          "id": "vp14",
+          "direction": "in",
+          "valueObject": "vo_revenue_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_drachenzungen_herstellen",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "out",
+          "valueObject": "vo_drachen_zungen_zutat"
+        },
+        {
+          "id": "vp16",
+          "direction": "in",
+          "valueObject": "vo_revenue_geld"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_kaufpreis_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_mcflurry_drachenzungen_produkt"
+    },
+    {
+      "id": "ve3",
+      "from": "vp13",
+      "to": "vp9",
+      "valueObject": "vo_drachen_zungen_zutat"
+    },
+    {
+      "id": "ve4",
+      "from": "vp10",
+      "to": "vp14",
+      "valueObject": "vo_revenue_geld"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_mcflurry_kaufen"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_drachenzungen_herstellen"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi6"
+      },
+      {
+        "from": "vi8",
+        "to": "sn2"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "a_mcflurry_kooperation",
+      "note": "Der Composite Actor hat hier keine eigene Schnittstelle. Der Kunde tauscht direkt mit McDonald's (Variante b in NOTATION.md 1.3)."
+    }
+  ]
+}

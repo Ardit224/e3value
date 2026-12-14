@@ -1,0 +1,490 @@
+{
+  "id": "airbnb_b",
+  "formatVersion": "fixture-v0",
+  "title": "Airbnb mit Lebensmittelvorrat",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_2/WS2627_Ü02_Basic_E3_Value_2_2.pdf",
+    "textPages": [
+      9,
+      12
+    ],
+    "solutionPages": [
+      18
+    ],
+    "task": "1.4 (B)"
+  },
+  "actors": [
+    {
+      "id": "a_gast",
+      "name": "Gast",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_airbnb",
+      "name": "Airbnb",
+      "kind": "actor"
+    },
+    {
+      "id": "a_gastgeber",
+      "name": "Gastgeber",
+      "kind": "marketSegment"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_uebernachten",
+      "name": "übernachten",
+      "owner": "a_gast"
+    },
+    {
+      "id": "va_vermitteln",
+      "name": "vermitteln",
+      "owner": "a_airbnb"
+    },
+    {
+      "id": "va_bereitstellen",
+      "name": "bereitstellen",
+      "owner": "a_gastgeber"
+    },
+    {
+      "id": "va_essen",
+      "name": "essen",
+      "owner": "a_gast"
+    },
+    {
+      "id": "va_einkaufen",
+      "name": "einkaufen",
+      "owner": "a_gastgeber"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_nutzungsgebuehren",
+      "name": "Nutzungsgebühren"
+    },
+    {
+      "id": "vo_plattformgebuehren",
+      "name": "Plattformgebühren"
+    },
+    {
+      "id": "vo_unterkunft",
+      "name": "Unterkunft"
+    },
+    {
+      "id": "vo_aufpreis_geld",
+      "name": "Aufpreis",
+      "category": "Geld"
+    },
+    {
+      "id": "vo_lebensmittel",
+      "name": "Lebensmittel"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_gast",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp2",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp3",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_uebernachten",
+      "ports": [
+        {
+          "id": "vp4",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp5",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp6",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_airbnb",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp8",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_vermitteln",
+      "ports": [
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_airbnb",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp14",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_vermitteln",
+      "ports": [
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp17",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp18",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_gastgeber",
+      "ports": [
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp21",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_bereitstellen",
+      "ports": [
+        {
+          "id": "vp22",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp23",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp24",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_gast",
+      "ports": [
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_aufpreis_geld"
+        },
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_lebensmittel"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_essen",
+      "ports": [
+        {
+          "id": "vp27",
+          "direction": "out",
+          "valueObject": "vo_aufpreis_geld"
+        },
+        {
+          "id": "vp28",
+          "direction": "in",
+          "valueObject": "vo_lebensmittel"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_gastgeber",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "in",
+          "valueObject": "vo_aufpreis_geld"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_lebensmittel"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_einkaufen",
+      "ports": [
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_aufpreis_geld"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_lebensmittel"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp5"
+    },
+    {
+      "outer": "vp3",
+      "inner": "vp6"
+    },
+    {
+      "outer": "vp7",
+      "inner": "vp10"
+    },
+    {
+      "outer": "vp8",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp17"
+    },
+    {
+      "outer": "vp15",
+      "inner": "vp18"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp22"
+    },
+    {
+      "outer": "vp20",
+      "inner": "vp23"
+    },
+    {
+      "outer": "vp21",
+      "inner": "vp24"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp26",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp31"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp32"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp7",
+      "valueObject": "vo_nutzungsgebuehren"
+    },
+    {
+      "id": "ve2",
+      "from": "vp2",
+      "to": "vp8",
+      "valueObject": "vo_plattformgebuehren"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp3",
+      "valueObject": "vo_unterkunft"
+    },
+    {
+      "id": "ve4",
+      "from": "vp13",
+      "to": "vp19",
+      "valueObject": "vo_nutzungsgebuehren"
+    },
+    {
+      "id": "ve5",
+      "from": "vp20",
+      "to": "vp14",
+      "valueObject": "vo_plattformgebuehren"
+    },
+    {
+      "id": "ve6",
+      "from": "vp21",
+      "to": "vp15",
+      "valueObject": "vo_unterkunft"
+    },
+    {
+      "id": "ve7",
+      "from": "vp25",
+      "to": "vp29",
+      "valueObject": "vo_aufpreis_geld"
+    },
+    {
+      "id": "ve8",
+      "from": "vp30",
+      "to": "vp26",
+      "valueObject": "vo_lebensmittel"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_uebernachten"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_bereitstellen"
+      },
+      {
+        "id": "sn3",
+        "type": "start",
+        "owner": "va_essen"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_einkaufen"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi6"
+      },
+      {
+        "from": "vi8",
+        "to": "sn2"
+      },
+      {
+        "from": "sn3",
+        "to": "vi10"
+      },
+      {
+        "from": "vi12",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "va_essen",
+      "note": "Die optionale Zusatzleistung wird als eigene Aktivität mit eigenem Start-Stimulus modelliert, ohne Operator (NOTATION.md 2.3, Muster C)."
+    },
+    {
+      "element": "a_airbnb",
+      "note": "Kontaktdaten über Airbnb werden nicht als Wertobjekt modelliert."
+    }
+  ]
+}

@@ -1,0 +1,834 @@
+{
+  "id": "konferenz_negativ",
+  "formatVersion": "fixture-v0",
+  "title": "Wissenschaftliche Konferenz (laut Folie 'Schlechtes Modell')",
+  "kind": "negative-example",
+  "source": {
+    "file": "Übung/Übung_5/WS2627_Ü05_E3_Operatoren.pdf",
+    "textPages": [
+      21
+    ],
+    "solutionPages": [
+      22,
+      23
+    ],
+    "task": "5.3"
+  },
+  "actors": [
+    {
+      "id": "a_autoren",
+      "name": "Autoren",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_gutachter",
+      "name": "Gutachter",
+      "kind": "actor"
+    },
+    {
+      "id": "a_konferenz",
+      "name": "Konferenz",
+      "kind": "actor"
+    },
+    {
+      "id": "a_lenkungsausschuss",
+      "name": "Lenkungsausschuss",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_autoren_aktivitaet_unbenannt",
+      "name": "(Autoren-Aktivität, unbenannt)",
+      "owner": "a_autoren"
+    },
+    {
+      "id": "va_reviewing_ueberpruefen",
+      "name": "reviewing (überprüfen)",
+      "owner": "a_gutachter"
+    },
+    {
+      "id": "va_gutachter_zuweisen_und_bewerten",
+      "name": "Gutachter zuweisen und bewerten",
+      "owner": "a_konferenz"
+    },
+    {
+      "id": "va_registrieren_organisieren",
+      "name": "registrieren & organisieren",
+      "owner": "a_konferenz"
+    },
+    {
+      "id": "va_veroeffentlichen",
+      "name": "veröffentlichen",
+      "owner": "a_konferenz"
+    },
+    {
+      "id": "va_konferenz_bereitstellen",
+      "name": "Konferenz bereitstellen",
+      "owner": "a_konferenz"
+    },
+    {
+      "id": "va_lenkungsausschuss_aktivitaet_unbenannt",
+      "name": "(Lenkungsausschuss-Aktivität, unbenannt)",
+      "owner": "a_lenkungsausschuss"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_option",
+      "name": "Option"
+    },
+    {
+      "id": "vo_evaluation",
+      "name": "Evaluation"
+    },
+    {
+      "id": "vo_bezahlung",
+      "name": "Bezahlung"
+    },
+    {
+      "id": "vo_konferenzzugang",
+      "name": "Konferenzzugang"
+    },
+    {
+      "id": "vo_vortrag",
+      "name": "Vortrag"
+    },
+    {
+      "id": "vo_tagungsband",
+      "name": "Tagungsband"
+    },
+    {
+      "id": "vo_nutzungsrechte_copyright",
+      "name": "Nutzungsrechte / Copyright"
+    },
+    {
+      "id": "vo_veroeffentlichung",
+      "name": "Veröffentlichung"
+    },
+    {
+      "id": "vo_anerkennung_des_beitrags",
+      "name": "Anerkennung des Beitrags"
+    },
+    {
+      "id": "vo_gutachten",
+      "name": "Gutachten"
+    },
+    {
+      "id": "vo_konferenzinformationen",
+      "name": "Konferenzinformationen"
+    },
+    {
+      "id": "vo_durchfuehrung_der_konferenz",
+      "name": "Durchführung der Konferenz"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_autoren",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_option"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_autoren_aktivitaet_unbenannt",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_option"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_konferenz",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_option"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_gutachter_zuweisen_und_bewerten",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_option"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_autoren",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_bezahlung"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_konferenzzugang"
+        },
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_vortrag"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_tagungsband"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_autoren_aktivitaet_unbenannt",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "out",
+          "valueObject": "vo_bezahlung"
+        },
+        {
+          "id": "vp14",
+          "direction": "in",
+          "valueObject": "vo_konferenzzugang"
+        },
+        {
+          "id": "vp15",
+          "direction": "out",
+          "valueObject": "vo_vortrag"
+        },
+        {
+          "id": "vp16",
+          "direction": "in",
+          "valueObject": "vo_tagungsband"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_konferenz",
+      "ports": [
+        {
+          "id": "vp17",
+          "direction": "in",
+          "valueObject": "vo_bezahlung"
+        },
+        {
+          "id": "vp18",
+          "direction": "out",
+          "valueObject": "vo_konferenzzugang"
+        },
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_vortrag"
+        },
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_tagungsband"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_registrieren_organisieren",
+      "ports": [
+        {
+          "id": "vp21",
+          "direction": "in",
+          "valueObject": "vo_bezahlung"
+        },
+        {
+          "id": "vp22",
+          "direction": "out",
+          "valueObject": "vo_konferenzzugang"
+        },
+        {
+          "id": "vp23",
+          "direction": "in",
+          "valueObject": "vo_vortrag"
+        },
+        {
+          "id": "vp24",
+          "direction": "out",
+          "valueObject": "vo_tagungsband"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_autoren",
+      "ports": [
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_nutzungsrechte_copyright"
+        },
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_veroeffentlichung"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_autoren_aktivitaet_unbenannt",
+      "ports": [
+        {
+          "id": "vp27",
+          "direction": "out",
+          "valueObject": "vo_nutzungsrechte_copyright"
+        },
+        {
+          "id": "vp28",
+          "direction": "in",
+          "valueObject": "vo_veroeffentlichung"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_konferenz",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "in",
+          "valueObject": "vo_nutzungsrechte_copyright"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_veroeffentlichung"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_veroeffentlichen",
+      "ports": [
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_nutzungsrechte_copyright"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_veroeffentlichung"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "a_konferenz",
+      "ports": [
+        {
+          "id": "vp33",
+          "direction": "out",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp34",
+          "direction": "in",
+          "valueObject": "vo_gutachten"
+        }
+      ]
+    },
+    {
+      "id": "vi14",
+      "owner": "va_gutachter_zuweisen_und_bewerten",
+      "ports": [
+        {
+          "id": "vp35",
+          "direction": "out",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp36",
+          "direction": "in",
+          "valueObject": "vo_gutachten"
+        }
+      ]
+    },
+    {
+      "id": "vi15",
+      "owner": "a_gutachter",
+      "ports": [
+        {
+          "id": "vp37",
+          "direction": "in",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp38",
+          "direction": "out",
+          "valueObject": "vo_gutachten"
+        }
+      ]
+    },
+    {
+      "id": "vi16",
+      "owner": "va_reviewing_ueberpruefen",
+      "ports": [
+        {
+          "id": "vp39",
+          "direction": "in",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp40",
+          "direction": "out",
+          "valueObject": "vo_gutachten"
+        }
+      ]
+    },
+    {
+      "id": "vi17",
+      "owner": "va_registrieren_organisieren",
+      "ports": [
+        {
+          "id": "vp41",
+          "direction": "in",
+          "valueObject": "vo_tagungsband"
+        },
+        {
+          "id": "vp42",
+          "direction": "out",
+          "valueObject": "vo_bezahlung"
+        }
+      ]
+    },
+    {
+      "id": "vi18",
+      "owner": "va_veroeffentlichen",
+      "ports": [
+        {
+          "id": "vp43",
+          "direction": "out",
+          "valueObject": "vo_tagungsband"
+        },
+        {
+          "id": "vp44",
+          "direction": "in",
+          "valueObject": "vo_bezahlung"
+        }
+      ]
+    },
+    {
+      "id": "vi19",
+      "owner": "va_registrieren_organisieren",
+      "ports": [
+        {
+          "id": "vp45",
+          "direction": "out",
+          "valueObject": "vo_konferenzinformationen"
+        },
+        {
+          "id": "vp46",
+          "direction": "in",
+          "valueObject": "vo_konferenzzugang"
+        }
+      ]
+    },
+    {
+      "id": "vi20",
+      "owner": "va_konferenz_bereitstellen",
+      "ports": [
+        {
+          "id": "vp47",
+          "direction": "in",
+          "valueObject": "vo_konferenzinformationen"
+        },
+        {
+          "id": "vp48",
+          "direction": "out",
+          "valueObject": "vo_konferenzzugang"
+        }
+      ]
+    },
+    {
+      "id": "vi21",
+      "owner": "a_konferenz",
+      "ports": [
+        {
+          "id": "vp49",
+          "direction": "out",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp50",
+          "direction": "out",
+          "valueObject": "vo_durchfuehrung_der_konferenz"
+        },
+        {
+          "id": "vp51",
+          "direction": "in",
+          "valueObject": "vo_bezahlung"
+        }
+      ]
+    },
+    {
+      "id": "vi22",
+      "owner": "va_konferenz_bereitstellen",
+      "ports": [
+        {
+          "id": "vp52",
+          "direction": "out",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp53",
+          "direction": "out",
+          "valueObject": "vo_durchfuehrung_der_konferenz"
+        },
+        {
+          "id": "vp54",
+          "direction": "in",
+          "valueObject": "vo_bezahlung"
+        }
+      ]
+    },
+    {
+      "id": "vi23",
+      "owner": "a_lenkungsausschuss",
+      "ports": [
+        {
+          "id": "vp55",
+          "direction": "in",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp56",
+          "direction": "in",
+          "valueObject": "vo_durchfuehrung_der_konferenz"
+        },
+        {
+          "id": "vp57",
+          "direction": "out",
+          "valueObject": "vo_bezahlung"
+        }
+      ]
+    },
+    {
+      "id": "vi24",
+      "owner": "va_lenkungsausschuss_aktivitaet_unbenannt",
+      "ports": [
+        {
+          "id": "vp58",
+          "direction": "in",
+          "valueObject": "vo_anerkennung_des_beitrags"
+        },
+        {
+          "id": "vp59",
+          "direction": "in",
+          "valueObject": "vo_durchfuehrung_der_konferenz"
+        },
+        {
+          "id": "vp60",
+          "direction": "out",
+          "valueObject": "vo_bezahlung"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp13"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp14"
+    },
+    {
+      "outer": "vp11",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp12",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp21"
+    },
+    {
+      "outer": "vp18",
+      "inner": "vp22"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp23"
+    },
+    {
+      "outer": "vp20",
+      "inner": "vp24"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp26",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp31"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp32"
+    },
+    {
+      "outer": "vp33",
+      "inner": "vp35"
+    },
+    {
+      "outer": "vp34",
+      "inner": "vp36"
+    },
+    {
+      "outer": "vp37",
+      "inner": "vp39"
+    },
+    {
+      "outer": "vp38",
+      "inner": "vp40"
+    },
+    {
+      "outer": "vp49",
+      "inner": "vp52"
+    },
+    {
+      "outer": "vp50",
+      "inner": "vp53"
+    },
+    {
+      "outer": "vp51",
+      "inner": "vp54"
+    },
+    {
+      "outer": "vp55",
+      "inner": "vp58"
+    },
+    {
+      "outer": "vp56",
+      "inner": "vp59"
+    },
+    {
+      "outer": "vp57",
+      "inner": "vp60"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_option"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_evaluation"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp17",
+      "valueObject": "vo_bezahlung"
+    },
+    {
+      "id": "ve4",
+      "from": "vp18",
+      "to": "vp10",
+      "valueObject": "vo_konferenzzugang"
+    },
+    {
+      "id": "ve5",
+      "from": "vp11",
+      "to": "vp19",
+      "valueObject": "vo_vortrag"
+    },
+    {
+      "id": "ve6",
+      "from": "vp20",
+      "to": "vp12",
+      "valueObject": "vo_tagungsband"
+    },
+    {
+      "id": "ve7",
+      "from": "vp25",
+      "to": "vp29",
+      "valueObject": "vo_nutzungsrechte_copyright"
+    },
+    {
+      "id": "ve8",
+      "from": "vp30",
+      "to": "vp26",
+      "valueObject": "vo_veroeffentlichung"
+    },
+    {
+      "id": "ve9",
+      "from": "vp33",
+      "to": "vp37",
+      "valueObject": "vo_anerkennung_des_beitrags"
+    },
+    {
+      "id": "ve10",
+      "from": "vp38",
+      "to": "vp34",
+      "valueObject": "vo_gutachten"
+    },
+    {
+      "id": "ve11",
+      "from": "vp43",
+      "to": "vp41",
+      "valueObject": "vo_tagungsband"
+    },
+    {
+      "id": "ve12",
+      "from": "vp42",
+      "to": "vp44",
+      "valueObject": "vo_bezahlung"
+    },
+    {
+      "id": "ve13",
+      "from": "vp45",
+      "to": "vp47",
+      "valueObject": "vo_konferenzinformationen"
+    },
+    {
+      "id": "ve14",
+      "from": "vp48",
+      "to": "vp46",
+      "valueObject": "vo_konferenzzugang"
+    },
+    {
+      "id": "ve15",
+      "from": "vp49",
+      "to": "vp55",
+      "valueObject": "vo_anerkennung_des_beitrags"
+    },
+    {
+      "id": "ve16",
+      "from": "vp50",
+      "to": "vp56",
+      "valueObject": "vo_durchfuehrung_der_konferenz"
+    },
+    {
+      "id": "ve17",
+      "from": "vp57",
+      "to": "vp51",
+      "valueObject": "vo_bezahlung"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_autoren_aktivitaet_unbenannt"
+      },
+      {
+        "id": "sn2",
+        "type": "and",
+        "owner": "va_autoren_aktivitaet_unbenannt"
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_reviewing_ueberpruefen"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_lenkungsausschuss_aktivitaet_unbenannt"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "sn2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi6"
+      },
+      {
+        "from": "sn2",
+        "to": "vi10"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "kind",
+      "note": "Laut Folie S. 22: 'Schlechtes Modell → widerspricht der Notation'. Annotiert: Gutachter ist 'Eigentlich ein Marktsegment'. Eingekreist ist ein AND-Konstrukt in 'registrieren & organisieren'. Der Pfad innerhalb der Konferenz ist auf der Folie nicht eindeutig lesbar und deshalb unvollständig erfasst. Nur als Negativ-Fixture verwenden, nicht als Zielmodell."
+    },
+    {
+      "element": "actors",
+      "note": "Die Aktivitäten von Autoren und Lenkungsausschuss sind auf der Folie unbenannt."
+    }
+  ]
+}

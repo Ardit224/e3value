@@ -1,0 +1,40 @@
+import { z } from "zod";
+import { Id } from "./model.js";
+
+/**
+ * Layout-Ebene, strikt getrennt von der Semantik. Schlüssel sind semantische IDs.
+ * Verschieben ändert nur diese Daten; pinned=true bleibt beim Neu-Layout erhalten.
+ */
+export const LayoutPoint = z.strictObject({ x: z.number(), y: z.number() });
+
+export const NodeLayout = z.strictObject({
+  x: z.number(),
+  y: z.number(),
+  w: z.number().nonnegative(),
+  h: z.number().nonnegative(),
+  pinned: z.boolean().default(false),
+});
+
+export const LayoutSide = z.enum(["N", "E", "S", "W"]);
+
+export const InterfaceLayout = z.strictObject({
+  side: LayoutSide,
+  /** Reihenfolge entlang der Seite */
+  order: z.number().int().nonnegative().default(0),
+  pinned: z.boolean().default(false),
+});
+
+export const EdgeLayout = z.strictObject({
+  bendPoints: z.array(LayoutPoint).default([]),
+});
+
+export const E3Layout = z.strictObject({
+  modelId: Id.optional(),
+  nodes: z.record(Id, NodeLayout).default({}),
+  interfaces: z.record(Id, InterfaceLayout).default({}),
+  edges: z.record(Id, EdgeLayout).default({}),
+});
+
+export type E3Layout = z.infer<typeof E3Layout>;
+export type NodeLayout = z.infer<typeof NodeLayout>;
+export type InterfaceLayout = z.infer<typeof InterfaceLayout>;

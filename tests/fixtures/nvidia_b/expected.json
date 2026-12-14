@@ -1,0 +1,737 @@
+{
+  "id": "nvidia_b",
+  "formatVersion": "fixture-v0",
+  "title": "Modelltraining mit Nvidia-GPUs (a+b)",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_2/WS2627_Ü02_Basic_E3_Value_2_2.pdf",
+    "textPages": [
+      31
+    ],
+    "solutionPages": [
+      35
+    ],
+    "task": "2.3 a+b"
+  },
+  "actors": [
+    {
+      "id": "a_nvidia",
+      "name": "Nvidia",
+      "kind": "actor"
+    },
+    {
+      "id": "a_cloudanbieter",
+      "name": "Cloudanbieter",
+      "kind": "actor"
+    },
+    {
+      "id": "a_ki_unternehmen",
+      "name": "KI-Unternehmen",
+      "kind": "actor"
+    },
+    {
+      "id": "a_kunde",
+      "name": "Kunde",
+      "kind": "marketSegment"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_gpus_anbieten",
+      "name": "GPUs anbieten",
+      "owner": "a_nvidia"
+    },
+    {
+      "id": "va_software_lizenzen_anbieten",
+      "name": "Software-Lizenzen anbieten",
+      "owner": "a_nvidia"
+    },
+    {
+      "id": "va_rechenzentren_betreiben",
+      "name": "Rechenzentren betreiben",
+      "owner": "a_cloudanbieter"
+    },
+    {
+      "id": "va_technischen_support_leisten",
+      "name": "Technischen Support leisten",
+      "owner": "a_cloudanbieter"
+    },
+    {
+      "id": "va_sprachmodell_trainieren",
+      "name": "Sprachmodell trainieren",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_fine_tuning_durchfuehren",
+      "name": "Fine-Tuning durchführen",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_modell_einsetzen",
+      "name": "Modell einsetzen",
+      "owner": "a_kunde"
+    },
+    {
+      "id": "va_daten_bereitstellen",
+      "name": "Daten bereitstellen",
+      "owner": "a_kunde"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_gpus",
+      "name": "GPUs"
+    },
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_software_lizenzen",
+      "name": "Software-Lizenzen"
+    },
+    {
+      "id": "vo_rechenleistung",
+      "name": "Rechenleistung"
+    },
+    {
+      "id": "vo_support",
+      "name": "Support"
+    },
+    {
+      "id": "vo_api_zugang",
+      "name": "API-Zugang"
+    },
+    {
+      "id": "vo_fine_tuning",
+      "name": "Fine-Tuning"
+    },
+    {
+      "id": "vo_besseres_modell",
+      "name": "Besseres Modell"
+    },
+    {
+      "id": "vo_daten",
+      "name": "Daten"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_nvidia",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_gpus"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_gpus_anbieten",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_gpus"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_cloudanbieter",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_gpus"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_rechenzentren_betreiben",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_gpus"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_nvidia",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_software_lizenzen"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_software_lizenzen_anbieten",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_software_lizenzen"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_cloudanbieter",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_software_lizenzen"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_technischen_support_leisten",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_software_lizenzen"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_cloudanbieter",
+      "ports": [
+        {
+          "id": "vp17",
+          "direction": "out",
+          "valueObject": "vo_rechenleistung"
+        },
+        {
+          "id": "vp18",
+          "direction": "out",
+          "valueObject": "vo_support"
+        },
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ],
+      "bundling": "supply"
+    },
+    {
+      "id": "vi10",
+      "owner": "va_rechenzentren_betreiben",
+      "ports": [
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_rechenleistung"
+        },
+        {
+          "id": "vp21",
+          "direction": "out",
+          "valueObject": "vo_support"
+        },
+        {
+          "id": "vp22",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp23",
+          "direction": "in",
+          "valueObject": "vo_rechenleistung"
+        },
+        {
+          "id": "vp24",
+          "direction": "in",
+          "valueObject": "vo_support"
+        },
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_sprachmodell_trainieren",
+      "ports": [
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_rechenleistung"
+        },
+        {
+          "id": "vp27",
+          "direction": "in",
+          "valueObject": "vo_support"
+        },
+        {
+          "id": "vp28",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "out",
+          "valueObject": "vo_api_zugang"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_fine_tuning"
+        },
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_besseres_modell"
+        },
+        {
+          "id": "vp33",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        }
+      ],
+      "bundling": "supply"
+    },
+    {
+      "id": "vi14",
+      "owner": "va_sprachmodell_trainieren",
+      "ports": [
+        {
+          "id": "vp34",
+          "direction": "out",
+          "valueObject": "vo_api_zugang"
+        },
+        {
+          "id": "vp35",
+          "direction": "out",
+          "valueObject": "vo_fine_tuning"
+        },
+        {
+          "id": "vp36",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi15",
+      "owner": "va_fine_tuning_durchfuehren",
+      "ports": [
+        {
+          "id": "vp37",
+          "direction": "out",
+          "valueObject": "vo_besseres_modell"
+        },
+        {
+          "id": "vp38",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        }
+      ]
+    },
+    {
+      "id": "vi16",
+      "owner": "a_kunde",
+      "ports": [
+        {
+          "id": "vp39",
+          "direction": "in",
+          "valueObject": "vo_api_zugang"
+        },
+        {
+          "id": "vp40",
+          "direction": "in",
+          "valueObject": "vo_fine_tuning"
+        },
+        {
+          "id": "vp41",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi17",
+      "owner": "va_modell_einsetzen",
+      "ports": [
+        {
+          "id": "vp42",
+          "direction": "in",
+          "valueObject": "vo_api_zugang"
+        },
+        {
+          "id": "vp43",
+          "direction": "in",
+          "valueObject": "vo_fine_tuning"
+        },
+        {
+          "id": "vp44",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi18",
+      "owner": "a_kunde",
+      "ports": [
+        {
+          "id": "vp45",
+          "direction": "in",
+          "valueObject": "vo_besseres_modell"
+        },
+        {
+          "id": "vp46",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        }
+      ]
+    },
+    {
+      "id": "vi19",
+      "owner": "va_daten_bereitstellen",
+      "ports": [
+        {
+          "id": "vp47",
+          "direction": "in",
+          "valueObject": "vo_besseres_modell"
+        },
+        {
+          "id": "vp48",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp20"
+    },
+    {
+      "outer": "vp18",
+      "inner": "vp21"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp22"
+    },
+    {
+      "outer": "vp23",
+      "inner": "vp26"
+    },
+    {
+      "outer": "vp24",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp34"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp35"
+    },
+    {
+      "outer": "vp31",
+      "inner": "vp36"
+    },
+    {
+      "outer": "vp32",
+      "inner": "vp37"
+    },
+    {
+      "outer": "vp33",
+      "inner": "vp38"
+    },
+    {
+      "outer": "vp39",
+      "inner": "vp42"
+    },
+    {
+      "outer": "vp40",
+      "inner": "vp43"
+    },
+    {
+      "outer": "vp41",
+      "inner": "vp44"
+    },
+    {
+      "outer": "vp45",
+      "inner": "vp47"
+    },
+    {
+      "outer": "vp46",
+      "inner": "vp48"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_gpus"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp13",
+      "valueObject": "vo_software_lizenzen"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp10",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve5",
+      "from": "vp17",
+      "to": "vp23",
+      "valueObject": "vo_rechenleistung"
+    },
+    {
+      "id": "ve6",
+      "from": "vp18",
+      "to": "vp24",
+      "valueObject": "vo_support"
+    },
+    {
+      "id": "ve7",
+      "from": "vp25",
+      "to": "vp19",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve8",
+      "from": "vp29",
+      "to": "vp39",
+      "valueObject": "vo_api_zugang"
+    },
+    {
+      "id": "ve9",
+      "from": "vp30",
+      "to": "vp40",
+      "valueObject": "vo_fine_tuning"
+    },
+    {
+      "id": "ve10",
+      "from": "vp41",
+      "to": "vp31",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve11",
+      "from": "vp32",
+      "to": "vp45",
+      "valueObject": "vo_besseres_modell"
+    },
+    {
+      "id": "ve12",
+      "from": "vp46",
+      "to": "vp33",
+      "valueObject": "vo_daten"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_modell_einsetzen"
+      },
+      {
+        "id": "sn2",
+        "type": "start",
+        "owner": "va_daten_bereitstellen"
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_gpus_anbieten"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_software_lizenzen_anbieten"
+      },
+      {
+        "id": "sn5",
+        "type": "and",
+        "owner": "va_rechenzentren_betreiben",
+        "implicit": true,
+        "note": "Folie: Verzweigung ohne AND-Symbol (D1)."
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi17"
+      },
+      {
+        "from": "sn2",
+        "to": "vi19"
+      },
+      {
+        "from": "vi14",
+        "to": "vi12"
+      },
+      {
+        "from": "vi15",
+        "to": "vi12",
+        "note": "Folie: Pfad aus 'Fine-Tuning durchführen' mündet ohne Operator in den Pfad von 'Sprachmodell trainieren' (Join ohne Symbol, D1, und ohne Schnittstelle zwischen den Aktivitäten, D3)."
+      },
+      {
+        "from": "vi10",
+        "to": "sn5"
+      },
+      {
+        "from": "sn5",
+        "to": "vi4"
+      },
+      {
+        "from": "sn5",
+        "to": "vi8",
+        "note": "Folie: Pfad springt von 'Rechenzentren betreiben' nach 'Technischen Support leisten' ohne Schnittstelle (D3)."
+      },
+      {
+        "from": "vi2",
+        "to": "sn3"
+      },
+      {
+        "from": "vi6",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "vi10",
+      "note": "Supply-Side Bundling (Folie markiert es). Die Bündel-Schnittstelle sitzt auf der Folie an der Aktivität 'Rechenzentren betreiben', obwohl 'Support' fachlich zu 'Technischen Support leisten' gehört (D11). Übernommen wie gezeichnet."
+    },
+    {
+      "element": "a_nvidia",
+      "note": "'Kein Bundling' bei Nvidia: getrennte Schnittstellen für GPUs und Software-Lizenzen."
+    },
+    {
+      "element": "va_daten_bereitstellen",
+      "note": "Zweiter Start-Stimulus beim Kunden für 'Daten bereitstellen' (wie gezeichnet)."
+    },
+    {
+      "element": "vo_geld",
+      "note": "'Gesamtpreis' erscheint in der Lösung als 'Geld'."
+    }
+  ]
+}

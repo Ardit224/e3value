@@ -1,0 +1,2 @@
+Ein Musikdienstleister bietet Zugriff auf Songs und Podcasts. Dafür bezieht er Lizenzen von Musiklabels (gegen Lizenzgebühren) und bindet Werbepartner ein, die Nutzerdaten analysieren und personalisierte Werbung ausspielen.
+Obwohl der Musikdienstleister das Musik-Streaming und das werbefinanzierte Daten-Modell über zwei getrennte Schnittstellen anbietet, möchten die Kunden beides nur zusammen als Gesamtpaket nutzen (Customer-Side Bundling).

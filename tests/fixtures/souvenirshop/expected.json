@@ -1,0 +1,295 @@
+{
+  "id": "souvenirshop",
+  "formatVersion": "fixture-v0",
+  "title": "Der Souvenirshop",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_1/WS2627_Ü01_Basic_E3_Value_1_2.pdf",
+    "textPages": [
+      44
+    ],
+    "solutionPages": [
+      48,
+      52
+    ],
+    "task": "1.2"
+  },
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_souvenirshop",
+      "name": "Souvenirshop",
+      "kind": "actor"
+    },
+    {
+      "id": "a_fotograf",
+      "name": "Fotograf",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_kaufen",
+      "name": "kaufen",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_anbieten",
+      "name": "anbieten",
+      "owner": "a_souvenirshop"
+    },
+    {
+      "id": "va_magnet_bedrucken",
+      "name": "Magnet bedrucken",
+      "owner": "a_souvenirshop"
+    },
+    {
+      "id": "va_fotografieren",
+      "name": "fotografieren",
+      "owner": "a_fotograf"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_foto_magnet",
+      "name": "Foto-Magnet"
+    },
+    {
+      "id": "vo_foto",
+      "name": "Foto"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_foto_magnet"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_kaufen",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_foto_magnet"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_souvenirshop",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_foto_magnet"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_anbieten",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_foto_magnet"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_souvenirshop",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_foto"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_magnet_bedrucken",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_foto"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_fotograf",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_foto"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_fotografieren",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_foto"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_foto_magnet"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp13",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp10",
+      "valueObject": "vo_foto"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_kaufen"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_fotografieren"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi6",
+        "note": "Pfad läuft auf der Folie von 'anbieten' direkt nach 'Magnet bedrucken', ohne Schnittstelle zwischen den Aktivitäten (NOTATION.md D3)."
+      },
+      {
+        "from": "vi8",
+        "to": "sn2"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "source",
+      "note": "Es gibt keine eigene 'Lösung'-Folie. Verwendet wurde die letzte Aufbaufolie S. 52 ('Wie verläuft der Wertfluss')."
+    }
+  ]
+}

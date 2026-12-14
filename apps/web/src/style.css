@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; background: #f6f6f4; }
+header { padding: 12px 20px; background: #fff; border-bottom: 1px solid #ddd; display: flex; gap: 16px; align-items: baseline; }
+header h1 { font-size: 18px; margin: 0; }
+header span { color: #666; font-size: 13px; }
+main { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 16px; padding: 16px 20px; align-items: start; }
+.panel { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 14px; }
+.panel h2 { font-size: 15px; margin: 0 0 10px; }
+label { display: block; font-size: 13px; margin: 10px 0 4px; color: #444; }
+textarea { width: 100%; min-height: 260px; font: 13px/1.45 Arial, sans-serif; padding: 8px; border: 1px solid #bbb; border-radius: 4px; resize: vertical; }
+input, select { width: 100%; padding: 6px; font-size: 13px; border: 1px solid #bbb; border-radius: 4px; }
+button { padding: 8px 14px; font-size: 14px; border-radius: 4px; border: 1px solid #555; background: #222; color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: #222; }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.diagram { overflow: auto; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 8px; }
+.diagram svg { max-width: 100%; height: auto; }
+.msg { font-size: 13px; padding: 8px 10px; border-radius: 4px; margin: 8px 0; }
+.msg.error { background: #fdecec; border: 1px solid #e3a1a1; }
+.msg.info { background: #eef4fb; border: 1px solid #b8cde6; }
+ul.diag { margin: 0; padding-left: 18px; font-size: 13px; }
+ul.diag li { margin: 3px 0; }
+.sev-error { color: #a40000; }
+.sev-warning { color: #8a5a00; }
+table { border-collapse: collapse; font-size: 13px; margin: 6px 0 16px; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; }
+.right { display: flex; flex-direction: column; gap: 16px; }
+.meta { font-size: 12px; color: #555; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #eee; margin-left: 6px; }
+.muted { color: #666; font-size: 12px; margin: 4px 0 8px; }
+.diagram [data-id] { cursor: move; }
+.diagram svg { touch-action: none; user-select: none; }
+.drag-ghost { fill: rgba(40, 100, 200, 0.08); stroke: #2864c8; stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid #ddd; }
+.tabs button { background: #fff; color: #444; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; font-size: 13px; padding: 6px 12px; margin-bottom: -1px; }
+.tabs button.active { color: #000; font-weight: bold; border-bottom: 1px solid #fff; }
+.editor h3 { font-size: 13px; margin: 12px 0 4px; }
+.editor table { margin: 0 0 8px; }
+.editor td { padding: 3px 4px; vertical-align: middle; }
+.editor td input { border: 1px solid transparent; padding: 4px; }
+.editor td input:hover, .editor td input:focus { border-color: #bbb; }
+.editor td.x { width: 34px; text-align: center; }
+button.del { background: #fff; color: #a40000; border: 1px solid #ddd; padding: 2px 7px; font-size: 12px; }
+button.del:hover { background: #fdecec; border-color: #e3a1a1; }
+.diagram svg text { pointer-events: none; }

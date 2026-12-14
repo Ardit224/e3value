@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+*.local
+eval-results/
+# Vorlesungsfolien (urheberrechtlich geschützt, nur lokal)
+docs/folien/
+render-out/

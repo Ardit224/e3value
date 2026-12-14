@@ -1,0 +1,2 @@
+Logistikunternehmen möchten ihre Abläufe verbessern. Dafür beauftragen sie einen Effizienzberater und stellen ihm ihre Prozessdaten zur Verfügung. Dieser optimiert ihre Prozesse und erhält dafür ein Beratungshonorar.
+Optional können die Logistikunternehmen zusätzlich einen externen Datenbankdienstleister beauftragen, dem sie ebenfalls ihre Daten zur Verfügung stellen. Dieser erstellt eine Datenbank und erhält dafür eine Projektvergütung. Beide Dienstleister rechnen direkt mit den Logistikunternehmen ab.

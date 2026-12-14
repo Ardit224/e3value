@@ -1,0 +1,2 @@
+Airbnb ist eine digitale Plattform, die Gastgeber mit Gästen verbindet. Die Gäste zahlen für die Buchung Nutzungs- und Plattformgebühren an Airbnb. Die Nutzungsgebühr wird von Airbnb an die Gastgeber weitergeleitet und diese zahlen eine Plattformgebühr. Die Gastgeber stellen dafür über Airbnb ihre Unterkünfte bereit.
+Die Gäste können anhand der auf Airbnb angegebenen Kontaktdaten die Gastgeber über das Telefon kontaktieren, beispielsweise falls ein Gast gegen Aufpreis Lebensmittel bei der Ankunft benötigt.

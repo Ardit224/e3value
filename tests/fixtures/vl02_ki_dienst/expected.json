@@ -1,0 +1,294 @@
+{
+  "id": "vl02_ki_dienst",
+  "formatVersion": "fixture-v0",
+  "title": "VL02: KI-Dienst, Endnutzer, Rechenzentrumsbetreiber",
+  "kind": "diagram-only",
+  "source": {
+    "file": "Vorlesung/WS_2627_VL02_Grundlagen_der_Modellierung.pdf",
+    "textPages": [],
+    "solutionPages": [
+      59
+    ]
+  },
+  "actors": [
+    {
+      "id": "a_endnutzer",
+      "name": "Endnutzer",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_ki_unternehmen",
+      "name": "KI-Unternehmen",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_rechenzentrumsbetreiber",
+      "name": "Rechenzentrumsbetreiber",
+      "kind": "marketSegment"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_ki_dienst_nutzen",
+      "name": "KI-Dienst nutzen",
+      "owner": "a_endnutzer"
+    },
+    {
+      "id": "va_ki_dienst_betreiben",
+      "name": "KI-Dienst betreiben",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_llm_trainieren",
+      "name": "LLM trainieren",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_rechenleistung_vermieten",
+      "name": "Rechenleistung vermieten",
+      "owner": "a_rechenzentrumsbetreiber"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_geld_abo",
+      "name": "Geld (Abo)"
+    },
+    {
+      "id": "vo_ki_dienst",
+      "name": "KI-Dienst"
+    },
+    {
+      "id": "vo_geld_miete",
+      "name": "Geld (Miete)"
+    },
+    {
+      "id": "vo_rechenleistung",
+      "name": "Rechenleistung"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_endnutzer",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_geld_abo"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_ki_dienst"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_ki_dienst_nutzen",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_geld_abo"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_ki_dienst"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_geld_abo"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_ki_dienst"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_ki_dienst_betreiben",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_geld_abo"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_ki_dienst"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_geld_miete"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_rechenleistung"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_ki_dienst_betreiben",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_geld_miete"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_rechenleistung"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_rechenzentrumsbetreiber",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_geld_miete"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_rechenleistung"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_rechenleistung_vermieten",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_geld_miete"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_rechenleistung"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_geld_abo"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_ki_dienst"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp13",
+      "valueObject": "vo_geld_miete"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp10",
+      "valueObject": "vo_rechenleistung"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_ki_dienst_nutzen"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_rechenleistung_vermieten"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi6"
+      },
+      {
+        "from": "vi8",
+        "to": "sn2"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "va_llm_trainieren",
+      "note": "Aktivität ohne Schnittstelle und ohne Austausch (wie gezeichnet)."
+    }
+  ]
+}

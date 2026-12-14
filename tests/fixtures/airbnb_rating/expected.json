@@ -1,0 +1,693 @@
+{
+  "id": "airbnb_rating",
+  "formatVersion": "fixture-v0",
+  "title": "Übernachtungen mit Airbnb und Ratingsystem",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_2/WS2627_Ü02_Basic_E3_Value_2_2.pdf",
+    "textPages": [
+      25
+    ],
+    "solutionPages": [
+      26,
+      27
+    ],
+    "task": "2.1"
+  },
+  "actors": [
+    {
+      "id": "a_gaeste",
+      "name": "Gäste",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_airbnb",
+      "name": "Airbnb",
+      "kind": "actor"
+    },
+    {
+      "id": "a_gastgeber",
+      "name": "Gastgeber",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_analytics_provider",
+      "name": "Analytics Provider",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_uebernachten",
+      "name": "übernachten",
+      "owner": "a_gaeste"
+    },
+    {
+      "id": "va_bewerten",
+      "name": "bewerten",
+      "owner": "a_gaeste"
+    },
+    {
+      "id": "va_vermitteln",
+      "name": "vermitteln",
+      "owner": "a_airbnb"
+    },
+    {
+      "id": "va_sterne_festlegen",
+      "name": "Sterne festlegen",
+      "owner": "a_airbnb"
+    },
+    {
+      "id": "va_bereitstellen",
+      "name": "bereitstellen",
+      "owner": "a_gastgeber"
+    },
+    {
+      "id": "va_daten_auswerten",
+      "name": "Daten auswerten",
+      "owner": "a_analytics_provider"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_nutzungsgebuehren",
+      "name": "Nutzungsgebühren"
+    },
+    {
+      "id": "vo_plattformgebuehren",
+      "name": "Plattformgebühren"
+    },
+    {
+      "id": "vo_unterkunft",
+      "name": "Unterkunft"
+    },
+    {
+      "id": "vo_daten",
+      "name": "Daten"
+    },
+    {
+      "id": "vo_gastgeber_rating",
+      "name": "Gastgeber Rating"
+    },
+    {
+      "id": "vo_rating_sterne",
+      "name": "Rating/Sterne"
+    },
+    {
+      "id": "vo_auswertung_rating",
+      "name": "Auswertung/Rating"
+    },
+    {
+      "id": "vo_nutzerdaten",
+      "name": "Nutzerdaten"
+    },
+    {
+      "id": "vo_entgelt",
+      "name": "Entgelt"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_gaeste",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp2",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp3",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_uebernachten",
+      "ports": [
+        {
+          "id": "vp4",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp5",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp6",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_airbnb",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp8",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_vermitteln",
+      "ports": [
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_airbnb",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_vermitteln",
+      "ports": [
+        {
+          "id": "vp16",
+          "direction": "in",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp17",
+          "direction": "out",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp18",
+          "direction": "in",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_gastgeber",
+      "ports": [
+        {
+          "id": "vp19",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp20",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp21",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_bereitstellen",
+      "ports": [
+        {
+          "id": "vp22",
+          "direction": "out",
+          "valueObject": "vo_plattformgebuehren"
+        },
+        {
+          "id": "vp23",
+          "direction": "in",
+          "valueObject": "vo_nutzungsgebuehren"
+        },
+        {
+          "id": "vp24",
+          "direction": "out",
+          "valueObject": "vo_unterkunft"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_gaeste",
+      "ports": [
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_gastgeber_rating"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_bewerten",
+      "ports": [
+        {
+          "id": "vp27",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp28",
+          "direction": "in",
+          "valueObject": "vo_gastgeber_rating"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_airbnb",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_gastgeber_rating"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_vermitteln",
+      "ports": [
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_gastgeber_rating"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "va_vermitteln",
+      "ports": [
+        {
+          "id": "vp33",
+          "direction": "in",
+          "valueObject": "vo_rating_sterne"
+        },
+        {
+          "id": "vp34",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        }
+      ]
+    },
+    {
+      "id": "vi14",
+      "owner": "va_sterne_festlegen",
+      "ports": [
+        {
+          "id": "vp35",
+          "direction": "out",
+          "valueObject": "vo_rating_sterne"
+        },
+        {
+          "id": "vp36",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        }
+      ]
+    },
+    {
+      "id": "vi15",
+      "owner": "a_airbnb",
+      "ports": [
+        {
+          "id": "vp37",
+          "direction": "in",
+          "valueObject": "vo_auswertung_rating"
+        },
+        {
+          "id": "vp38",
+          "direction": "out",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp39",
+          "direction": "out",
+          "valueObject": "vo_entgelt"
+        }
+      ]
+    },
+    {
+      "id": "vi16",
+      "owner": "va_sterne_festlegen",
+      "ports": [
+        {
+          "id": "vp40",
+          "direction": "in",
+          "valueObject": "vo_auswertung_rating"
+        },
+        {
+          "id": "vp41",
+          "direction": "out",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp42",
+          "direction": "out",
+          "valueObject": "vo_entgelt"
+        }
+      ]
+    },
+    {
+      "id": "vi17",
+      "owner": "a_analytics_provider",
+      "ports": [
+        {
+          "id": "vp43",
+          "direction": "out",
+          "valueObject": "vo_auswertung_rating"
+        },
+        {
+          "id": "vp44",
+          "direction": "in",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp45",
+          "direction": "in",
+          "valueObject": "vo_entgelt"
+        }
+      ]
+    },
+    {
+      "id": "vi18",
+      "owner": "va_daten_auswerten",
+      "ports": [
+        {
+          "id": "vp46",
+          "direction": "out",
+          "valueObject": "vo_auswertung_rating"
+        },
+        {
+          "id": "vp47",
+          "direction": "in",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp48",
+          "direction": "in",
+          "valueObject": "vo_entgelt"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp5"
+    },
+    {
+      "outer": "vp3",
+      "inner": "vp6"
+    },
+    {
+      "outer": "vp7",
+      "inner": "vp10"
+    },
+    {
+      "outer": "vp8",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp17"
+    },
+    {
+      "outer": "vp15",
+      "inner": "vp18"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp22"
+    },
+    {
+      "outer": "vp20",
+      "inner": "vp23"
+    },
+    {
+      "outer": "vp21",
+      "inner": "vp24"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp26",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp31"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp32"
+    },
+    {
+      "outer": "vp37",
+      "inner": "vp40"
+    },
+    {
+      "outer": "vp38",
+      "inner": "vp41"
+    },
+    {
+      "outer": "vp39",
+      "inner": "vp42"
+    },
+    {
+      "outer": "vp43",
+      "inner": "vp46"
+    },
+    {
+      "outer": "vp44",
+      "inner": "vp47"
+    },
+    {
+      "outer": "vp45",
+      "inner": "vp48"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp7",
+      "valueObject": "vo_nutzungsgebuehren"
+    },
+    {
+      "id": "ve2",
+      "from": "vp2",
+      "to": "vp8",
+      "valueObject": "vo_plattformgebuehren"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp3",
+      "valueObject": "vo_unterkunft"
+    },
+    {
+      "id": "ve4",
+      "from": "vp19",
+      "to": "vp13",
+      "valueObject": "vo_plattformgebuehren"
+    },
+    {
+      "id": "ve5",
+      "from": "vp14",
+      "to": "vp20",
+      "valueObject": "vo_nutzungsgebuehren"
+    },
+    {
+      "id": "ve6",
+      "from": "vp21",
+      "to": "vp15",
+      "valueObject": "vo_unterkunft"
+    },
+    {
+      "id": "ve7",
+      "from": "vp25",
+      "to": "vp29",
+      "valueObject": "vo_daten"
+    },
+    {
+      "id": "ve8",
+      "from": "vp30",
+      "to": "vp26",
+      "valueObject": "vo_gastgeber_rating"
+    },
+    {
+      "id": "ve9",
+      "from": "vp35",
+      "to": "vp33",
+      "valueObject": "vo_rating_sterne"
+    },
+    {
+      "id": "ve10",
+      "from": "vp34",
+      "to": "vp36",
+      "valueObject": "vo_daten"
+    },
+    {
+      "id": "ve11",
+      "from": "vp43",
+      "to": "vp37",
+      "valueObject": "vo_auswertung_rating"
+    },
+    {
+      "id": "ve12",
+      "from": "vp38",
+      "to": "vp44",
+      "valueObject": "vo_nutzerdaten"
+    },
+    {
+      "id": "ve13",
+      "from": "vp39",
+      "to": "vp45",
+      "valueObject": "vo_entgelt"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_uebernachten"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_bereitstellen"
+      },
+      {
+        "id": "sn3",
+        "type": "start",
+        "owner": "va_bewerten"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_daten_auswerten"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi6"
+      },
+      {
+        "from": "vi8",
+        "to": "sn2"
+      },
+      {
+        "from": "sn3",
+        "to": "vi10"
+      },
+      {
+        "from": "vi12",
+        "to": "vi13"
+      },
+      {
+        "from": "vi14",
+        "to": "vi16"
+      },
+      {
+        "from": "vi18",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "va_bewerten",
+      "note": "'optional zustimmen' wird als eigene Aktivität mit eigenem Start-Stimulus modelliert, ohne OR (Muster C)."
+    },
+    {
+      "element": "vi13",
+      "note": "Interner Wertaustausch zwischen den Airbnb-Aktivitäten 'vermitteln' und 'Sterne festlegen' (Rating/Sterne, Daten), nur Aktivitäts-Schnittstellen (D2)."
+    }
+  ]
+}

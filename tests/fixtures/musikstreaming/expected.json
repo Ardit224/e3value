@@ -1,0 +1,549 @@
+{
+  "id": "musikstreaming",
+  "formatVersion": "fixture-v0",
+  "title": "Musikstreaming & Werbung",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      13
+    ],
+    "solutionPages": [
+      14,
+      15,
+      16
+    ],
+    "task": "3.1"
+  },
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_musikdienstleister",
+      "name": "Musikdienstleister",
+      "kind": "actor"
+    },
+    {
+      "id": "a_werbepartner",
+      "name": "Werbepartner",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_musiklabels",
+      "name": "Musiklabels",
+      "kind": "marketSegment"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_streaming_nutzen",
+      "name": "Streaming nutzen",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_werbung_ausspielen",
+      "name": "Werbung ausspielen",
+      "owner": "a_musikdienstleister"
+    },
+    {
+      "id": "va_streaming_anbieten",
+      "name": "Streaming anbieten",
+      "owner": "a_musikdienstleister"
+    },
+    {
+      "id": "va_datenanalyse",
+      "name": "Datenanalyse",
+      "owner": "a_werbepartner"
+    },
+    {
+      "id": "va_lizensieren",
+      "name": "Lizensieren",
+      "owner": "a_musiklabels"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_daten",
+      "name": "Daten"
+    },
+    {
+      "id": "vo_werbung",
+      "name": "Werbung"
+    },
+    {
+      "id": "vo_abogebuehr",
+      "name": "Abogebühr"
+    },
+    {
+      "id": "vo_songs_podcasts",
+      "name": "Songs & Podcasts"
+    },
+    {
+      "id": "vo_nutzerdaten",
+      "name": "Nutzerdaten"
+    },
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_analyse",
+      "name": "Analyse"
+    },
+    {
+      "id": "vo_lizenzen",
+      "name": "Lizenzen"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_werbung"
+        },
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_abogebuehr"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_songs_podcasts"
+        }
+      ],
+      "bundling": "customer"
+    },
+    {
+      "id": "vi2",
+      "owner": "va_streaming_nutzen",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp6",
+          "direction": "in",
+          "valueObject": "vo_werbung"
+        },
+        {
+          "id": "vp7",
+          "direction": "out",
+          "valueObject": "vo_abogebuehr"
+        },
+        {
+          "id": "vp8",
+          "direction": "in",
+          "valueObject": "vo_songs_podcasts"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_musikdienstleister",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp10",
+          "direction": "out",
+          "valueObject": "vo_werbung"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_werbung_ausspielen",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_werbung"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_musikdienstleister",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_abogebuehr"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_songs_podcasts"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_streaming_anbieten",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_abogebuehr"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_songs_podcasts"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_musikdienstleister",
+      "ports": [
+        {
+          "id": "vp17",
+          "direction": "out",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp18",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_analyse"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_werbung_ausspielen",
+      "ports": [
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp21",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp22",
+          "direction": "in",
+          "valueObject": "vo_analyse"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_werbepartner",
+      "ports": [
+        {
+          "id": "vp23",
+          "direction": "in",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp24",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_analyse"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_datenanalyse",
+      "ports": [
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_nutzerdaten"
+        },
+        {
+          "id": "vp27",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp28",
+          "direction": "out",
+          "valueObject": "vo_analyse"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_musikdienstleister",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "in",
+          "valueObject": "vo_lizenzen"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_streaming_anbieten",
+      "ports": [
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_lizenzen"
+        },
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "a_musiklabels",
+      "ports": [
+        {
+          "id": "vp33",
+          "direction": "out",
+          "valueObject": "vo_lizenzen"
+        },
+        {
+          "id": "vp34",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi14",
+      "owner": "va_lizensieren",
+      "ports": [
+        {
+          "id": "vp35",
+          "direction": "out",
+          "valueObject": "vo_lizenzen"
+        },
+        {
+          "id": "vp36",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp5"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp6"
+    },
+    {
+      "outer": "vp3",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp4",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp20"
+    },
+    {
+      "outer": "vp18",
+      "inner": "vp21"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp22"
+    },
+    {
+      "outer": "vp23",
+      "inner": "vp26"
+    },
+    {
+      "outer": "vp24",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp31"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp32"
+    },
+    {
+      "outer": "vp33",
+      "inner": "vp35"
+    },
+    {
+      "outer": "vp34",
+      "inner": "vp36"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp9",
+      "valueObject": "vo_daten"
+    },
+    {
+      "id": "ve2",
+      "from": "vp10",
+      "to": "vp2",
+      "valueObject": "vo_werbung"
+    },
+    {
+      "id": "ve3",
+      "from": "vp3",
+      "to": "vp13",
+      "valueObject": "vo_abogebuehr"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp4",
+      "valueObject": "vo_songs_podcasts"
+    },
+    {
+      "id": "ve5",
+      "from": "vp17",
+      "to": "vp23",
+      "valueObject": "vo_nutzerdaten"
+    },
+    {
+      "id": "ve6",
+      "from": "vp18",
+      "to": "vp24",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve7",
+      "from": "vp25",
+      "to": "vp19",
+      "valueObject": "vo_analyse"
+    },
+    {
+      "id": "ve8",
+      "from": "vp33",
+      "to": "vp29",
+      "valueObject": "vo_lizenzen"
+    },
+    {
+      "id": "ve9",
+      "from": "vp30",
+      "to": "vp34",
+      "valueObject": "vo_geld"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_streaming_nutzen"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_datenanalyse"
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_lizensieren"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi8"
+      },
+      {
+        "from": "vi6",
+        "to": "vi12"
+      },
+      {
+        "from": "vi10",
+        "to": "sn2"
+      },
+      {
+        "from": "vi14",
+        "to": "sn3"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "vo_geld",
+      "note": "Richtung von Geld/Nutzerdaten zum Werbepartner wie gezeichnet (Ü03 S. 16, vergrößert geprüft): Musikdienstleister gibt Nutzerdaten und Geld, bekommt Analyse. Die Folie beschriftet die Aktivität mit 'Streaming' und 'nutzen' auf zwei Zeilen um den Start herum, gelesen als 'Streaming nutzen'."
+    },
+    {
+      "element": "vo_lizenzen",
+      "note": "Text: 'gegen Lizenzgebühren', Lösung benennt das Wertobjekt 'Geld'."
+    }
+  ]
+}

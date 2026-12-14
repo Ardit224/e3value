@@ -1,0 +1,302 @@
+{
+  "id": "und_hans",
+  "formatVersion": "fixture-v0",
+  "title": "UND-Operator: Hans und Fastfood Restaurant",
+  "kind": "diagram-only",
+  "source": {
+    "file": "Übung/Übung_5/WS2627_Ü05_E3_Operatoren.pdf",
+    "textPages": [],
+    "solutionPages": [
+      10
+    ]
+  },
+  "actors": [
+    {
+      "id": "a_hans",
+      "name": "Hans",
+      "kind": "actor"
+    },
+    {
+      "id": "a_fastfood_restaurant",
+      "name": "Fastfood Restaurant",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_essen_und_dabei_punkte_sammeln",
+      "name": "Essen und dabei Punkte sammeln",
+      "owner": "a_hans"
+    },
+    {
+      "id": "va_essen_herstellen",
+      "name": "Essen herstellen",
+      "owner": "a_fastfood_restaurant"
+    },
+    {
+      "id": "va_punkte_vergeben",
+      "name": "Punkte vergeben",
+      "owner": "a_fastfood_restaurant"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_essen",
+      "name": "Essen"
+    },
+    {
+      "id": "vo_anmeldung",
+      "name": "Anmeldung"
+    },
+    {
+      "id": "vo_punkte",
+      "name": "Punkte"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_hans",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_essen"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_essen_und_dabei_punkte_sammeln",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_essen"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_fastfood_restaurant",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_essen"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_essen_herstellen",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_essen"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_hans",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_anmeldung"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_punkte"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_essen_und_dabei_punkte_sammeln",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_anmeldung"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_punkte"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_fastfood_restaurant",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_anmeldung"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_punkte"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_punkte_vergeben",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_anmeldung"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_punkte"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_essen"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp13",
+      "valueObject": "vo_anmeldung"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp10",
+      "valueObject": "vo_punkte"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_essen_und_dabei_punkte_sammeln"
+      },
+      {
+        "id": "sn2",
+        "type": "and",
+        "owner": "va_essen_und_dabei_punkte_sammeln"
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_essen_herstellen"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_punkte_vergeben"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "sn2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi6"
+      },
+      {
+        "from": "vi4",
+        "to": "sn3"
+      },
+      {
+        "from": "vi8",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "source",
+      "note": "Kein Aufgabentext, nur Notationsbeispiel. Geeignet für Validierungs- und Renderer-Tests, nicht für die Extraktion."
+    }
+  ]
+}

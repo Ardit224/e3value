@@ -1,0 +1,317 @@
+{
+  "id": "buecherregal",
+  "formatVersion": "fixture-v0",
+  "title": "Der Kauf eines Bücherregals",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_1/WS2627_Ü01_Basic_E3_Value_1_2.pdf",
+    "textPages": [
+      53
+    ],
+    "solutionPages": [
+      57,
+      62
+    ],
+    "task": "1.3"
+  },
+  "actors": [
+    {
+      "id": "a_schreiner",
+      "name": "Schreiner",
+      "kind": "actor"
+    },
+    {
+      "id": "a_kunde",
+      "name": "Kunde",
+      "kind": "actor"
+    },
+    {
+      "id": "a_bank",
+      "name": "Bank",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_bauen",
+      "name": "bauen",
+      "owner": "a_schreiner"
+    },
+    {
+      "id": "va_regal_benoetigen",
+      "name": "Regal benötigen",
+      "owner": "a_kunde"
+    },
+    {
+      "id": "va_geld_verleihen",
+      "name": "Geld verleihen",
+      "owner": "a_bank"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_buecherregal",
+      "name": "Bücherregal"
+    },
+    {
+      "id": "vo_geld",
+      "name": "Geld"
+    },
+    {
+      "id": "vo_forderung",
+      "name": "Forderung"
+    },
+    {
+      "id": "vo_kredit_geld",
+      "name": "Kredit/Geld"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_schreiner",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_buecherregal"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_bauen",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_buecherregal"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_kunde",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_buecherregal"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_regal_benoetigen",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_buecherregal"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_kunde",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_forderung"
+        },
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_kredit_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_regal_benoetigen",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "out",
+          "valueObject": "vo_forderung"
+        },
+        {
+          "id": "vp12",
+          "direction": "in",
+          "valueObject": "vo_kredit_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_bank",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_forderung"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_kredit_geld"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_geld_verleihen",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "in",
+          "valueObject": "vo_forderung"
+        },
+        {
+          "id": "vp16",
+          "direction": "out",
+          "valueObject": "vo_kredit_geld"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_buecherregal"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_geld"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp13",
+      "valueObject": "vo_forderung"
+    },
+    {
+      "id": "ve4",
+      "from": "vp14",
+      "to": "vp10",
+      "valueObject": "vo_kredit_geld"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_regal_benoetigen"
+      },
+      {
+        "id": "sn2",
+        "type": "and",
+        "owner": "va_regal_benoetigen",
+        "implicit": true,
+        "note": "Folie: Start mit Pfad in beide Richtungen, ohne AND-Symbol (D1)."
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_bauen"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_geld_verleihen"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "sn2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi4"
+      },
+      {
+        "from": "sn2",
+        "to": "vi6"
+      },
+      {
+        "from": "vi2",
+        "to": "sn3"
+      },
+      {
+        "from": "vi8",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "a_kunde",
+      "note": "'Ein Kunde' (Singular) wird in der Lösung als Einzelakteur modelliert, nicht als Marktsegment."
+    },
+    {
+      "element": "vo_kredit_geld",
+      "note": "Das Wertobjekt heißt auf der Folie 'Kredit/Geld'. Das Möbelhaus wird nicht modelliert, weil dort kein Austausch stattfindet."
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "urbanstyle_a",
+  "formatVersion": "fixture-v0",
+  "title": "UrbanStyle vorher (Outsourcing)",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      19
+    ],
+    "solutionPages": [
+      20,
+      21
+    ],
+    "task": "3.2 (a)"
+  },
+  "variant": "(a) Outsourcing",
+  "actors": [
+    {
+      "id": "a_kunden",
+      "name": "Kunden",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_urbanstyle",
+      "name": "UrbanStyle",
+      "kind": "actor"
+    },
+    {
+      "id": "a_aura_ai",
+      "name": "Aura AI",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_online_shopping",
+      "name": "Online Shopping",
+      "owner": "a_kunden"
+    },
+    {
+      "id": "va_kundenservice_anbieten",
+      "name": "Kundenservice anbieten",
+      "owner": "a_urbanstyle"
+    },
+    {
+      "id": "va_agenten_betreiben",
+      "name": "Agenten betreiben",
+      "owner": "a_aura_ai"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_anfragen",
+      "name": "Anfragen"
+    },
+    {
+      "id": "vo_antwort",
+      "name": "Antwort"
+    },
+    {
+      "id": "vo_ki_service_empfehlung",
+      "name": "KI-Service & Empfehlung"
+    },
+    {
+      "id": "vo_lizenz_transaktionsgebuehr",
+      "name": "Lizenz-/Transaktionsgebühr"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunden",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp2",
+          "direction": "in",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_online_shopping",
+      "ports": [
+        {
+          "id": "vp3",
+          "direction": "out",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp4",
+          "direction": "in",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_urbanstyle",
+      "ports": [
+        {
+          "id": "vp5",
+          "direction": "in",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp6",
+          "direction": "out",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_kundenservice_anbieten",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_anfragen"
+        },
+        {
+          "id": "vp8",
+          "direction": "out",
+          "valueObject": "vo_antwort"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "a_urbanstyle",
+      "ports": [
+        {
+          "id": "vp9",
+          "direction": "in",
+          "valueObject": "vo_ki_service_empfehlung"
+        },
+        {
+          "id": "vp10",
+          "direction": "out",
+          "valueObject": "vo_lizenz_transaktionsgebuehr"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_kundenservice_anbieten",
+      "ports": [
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_ki_service_empfehlung"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_lizenz_transaktionsgebuehr"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_aura_ai",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "out",
+          "valueObject": "vo_ki_service_empfehlung"
+        },
+        {
+          "id": "vp14",
+          "direction": "in",
+          "valueObject": "vo_lizenz_transaktionsgebuehr"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_agenten_betreiben",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "out",
+          "valueObject": "vo_ki_service_empfehlung"
+        },
+        {
+          "id": "vp16",
+          "direction": "in",
+          "valueObject": "vo_lizenz_transaktionsgebuehr"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp3"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp5",
+      "inner": "vp7"
+    },
+    {
+      "outer": "vp6",
+      "inner": "vp8"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp10",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp13",
+      "inner": "vp15"
+    },
+    {
+      "outer": "vp14",
+      "inner": "vp16"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp5",
+      "valueObject": "vo_anfragen"
+    },
+    {
+      "id": "ve2",
+      "from": "vp6",
+      "to": "vp2",
+      "valueObject": "vo_antwort"
+    },
+    {
+      "id": "ve3",
+      "from": "vp13",
+      "to": "vp9",
+      "valueObject": "vo_ki_service_empfehlung"
+    },
+    {
+      "id": "ve4",
+      "from": "vp10",
+      "to": "vp14",
+      "valueObject": "vo_lizenz_transaktionsgebuehr"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_online_shopping"
+      },
+      {
+        "id": "sn2",
+        "type": "stop",
+        "owner": "va_agenten_betreiben"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi6"
+      },
+      {
+        "from": "vi8",
+        "to": "sn2"
+      }
+    ]
+  },
+  "interpretations": []
+}

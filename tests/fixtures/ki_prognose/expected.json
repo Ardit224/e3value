@@ -1,0 +1,597 @@
+{
+  "id": "ki_prognose",
+  "formatVersion": "fixture-v0",
+  "title": "KI-Prognoseservice & Cloud-Infrastruktur",
+  "kind": "solution",
+  "source": {
+    "file": "Übung/Übung_3/WS2627_Ü03_E3_Value_BundlingSourcing.pdf",
+    "textPages": [
+      30
+    ],
+    "solutionPages": [
+      31
+    ],
+    "task": "3.5"
+  },
+  "actors": [
+    {
+      "id": "a_kunde_dienstleister",
+      "name": "Kunde (Dienstleister)",
+      "kind": "marketSegment"
+    },
+    {
+      "id": "a_ki_unternehmen",
+      "name": "KI-Unternehmen",
+      "kind": "actor"
+    },
+    {
+      "id": "a_cloud_anbieter",
+      "name": "Cloud-Anbieter",
+      "kind": "actor"
+    },
+    {
+      "id": "a_daten_dienstleister",
+      "name": "Daten-Dienstleister",
+      "kind": "actor"
+    }
+  ],
+  "activities": [
+    {
+      "id": "va_planung_optimieren",
+      "name": "Planung optimieren",
+      "owner": "a_kunde_dienstleister"
+    },
+    {
+      "id": "va_prognose_bereitstellen",
+      "name": "Prognose bereitstellen",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_modell_trainieren",
+      "name": "Modell trainieren",
+      "owner": "a_ki_unternehmen"
+    },
+    {
+      "id": "va_cloud_infrastruktur_hosten",
+      "name": "Cloud-Infrastruktur hosten",
+      "owner": "a_cloud_anbieter"
+    },
+    {
+      "id": "va_daten_aufbereiten",
+      "name": "Daten aufbereiten",
+      "owner": "a_daten_dienstleister"
+    }
+  ],
+  "valueObjects": [
+    {
+      "id": "vo_nutzungsentgelt",
+      "name": "Nutzungsentgelt"
+    },
+    {
+      "id": "vo_nutzdaten",
+      "name": "Nutzdaten"
+    },
+    {
+      "id": "vo_prognose_service",
+      "name": "Prognose-Service"
+    },
+    {
+      "id": "vo_prognose",
+      "name": "Prognose"
+    },
+    {
+      "id": "vo_daten",
+      "name": "Daten"
+    },
+    {
+      "id": "vo_dsgvo_zertifikat",
+      "name": "DSGVO-Zertifikat"
+    },
+    {
+      "id": "vo_speicher_gpu",
+      "name": "Speicher + GPU"
+    },
+    {
+      "id": "vo_rohdaten",
+      "name": "Rohdaten"
+    },
+    {
+      "id": "vo_trainingsdaten",
+      "name": "Trainingsdaten"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "vi1",
+      "owner": "a_kunde_dienstleister",
+      "ports": [
+        {
+          "id": "vp1",
+          "direction": "out",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp2",
+          "direction": "out",
+          "valueObject": "vo_nutzdaten"
+        },
+        {
+          "id": "vp3",
+          "direction": "in",
+          "valueObject": "vo_prognose_service"
+        }
+      ]
+    },
+    {
+      "id": "vi2",
+      "owner": "va_planung_optimieren",
+      "ports": [
+        {
+          "id": "vp4",
+          "direction": "out",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp5",
+          "direction": "out",
+          "valueObject": "vo_nutzdaten"
+        },
+        {
+          "id": "vp6",
+          "direction": "in",
+          "valueObject": "vo_prognose_service"
+        }
+      ]
+    },
+    {
+      "id": "vi3",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp7",
+          "direction": "in",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp8",
+          "direction": "in",
+          "valueObject": "vo_nutzdaten"
+        },
+        {
+          "id": "vp9",
+          "direction": "out",
+          "valueObject": "vo_prognose_service"
+        }
+      ]
+    },
+    {
+      "id": "vi4",
+      "owner": "va_prognose_bereitstellen",
+      "ports": [
+        {
+          "id": "vp10",
+          "direction": "in",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp11",
+          "direction": "in",
+          "valueObject": "vo_nutzdaten"
+        },
+        {
+          "id": "vp12",
+          "direction": "out",
+          "valueObject": "vo_prognose_service"
+        }
+      ]
+    },
+    {
+      "id": "vi5",
+      "owner": "va_prognose_bereitstellen",
+      "ports": [
+        {
+          "id": "vp13",
+          "direction": "in",
+          "valueObject": "vo_prognose"
+        },
+        {
+          "id": "vp14",
+          "direction": "out",
+          "valueObject": "vo_daten"
+        }
+      ]
+    },
+    {
+      "id": "vi6",
+      "owner": "va_modell_trainieren",
+      "ports": [
+        {
+          "id": "vp15",
+          "direction": "out",
+          "valueObject": "vo_prognose"
+        },
+        {
+          "id": "vp16",
+          "direction": "in",
+          "valueObject": "vo_daten"
+        }
+      ]
+    },
+    {
+      "id": "vi7",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp17",
+          "direction": "out",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp18",
+          "direction": "in",
+          "valueObject": "vo_dsgvo_zertifikat"
+        },
+        {
+          "id": "vp19",
+          "direction": "in",
+          "valueObject": "vo_speicher_gpu"
+        }
+      ]
+    },
+    {
+      "id": "vi8",
+      "owner": "va_modell_trainieren",
+      "ports": [
+        {
+          "id": "vp20",
+          "direction": "out",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp21",
+          "direction": "in",
+          "valueObject": "vo_dsgvo_zertifikat"
+        },
+        {
+          "id": "vp22",
+          "direction": "in",
+          "valueObject": "vo_speicher_gpu"
+        }
+      ]
+    },
+    {
+      "id": "vi9",
+      "owner": "a_cloud_anbieter",
+      "ports": [
+        {
+          "id": "vp23",
+          "direction": "in",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp24",
+          "direction": "out",
+          "valueObject": "vo_dsgvo_zertifikat"
+        },
+        {
+          "id": "vp25",
+          "direction": "out",
+          "valueObject": "vo_speicher_gpu"
+        }
+      ]
+    },
+    {
+      "id": "vi10",
+      "owner": "va_cloud_infrastruktur_hosten",
+      "ports": [
+        {
+          "id": "vp26",
+          "direction": "in",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp27",
+          "direction": "out",
+          "valueObject": "vo_dsgvo_zertifikat"
+        },
+        {
+          "id": "vp28",
+          "direction": "out",
+          "valueObject": "vo_speicher_gpu"
+        }
+      ]
+    },
+    {
+      "id": "vi11",
+      "owner": "a_ki_unternehmen",
+      "ports": [
+        {
+          "id": "vp29",
+          "direction": "out",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp30",
+          "direction": "out",
+          "valueObject": "vo_rohdaten"
+        },
+        {
+          "id": "vp31",
+          "direction": "in",
+          "valueObject": "vo_trainingsdaten"
+        }
+      ]
+    },
+    {
+      "id": "vi12",
+      "owner": "va_modell_trainieren",
+      "ports": [
+        {
+          "id": "vp32",
+          "direction": "out",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp33",
+          "direction": "out",
+          "valueObject": "vo_rohdaten"
+        },
+        {
+          "id": "vp34",
+          "direction": "in",
+          "valueObject": "vo_trainingsdaten"
+        }
+      ]
+    },
+    {
+      "id": "vi13",
+      "owner": "a_daten_dienstleister",
+      "ports": [
+        {
+          "id": "vp35",
+          "direction": "in",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp36",
+          "direction": "in",
+          "valueObject": "vo_rohdaten"
+        },
+        {
+          "id": "vp37",
+          "direction": "out",
+          "valueObject": "vo_trainingsdaten"
+        }
+      ]
+    },
+    {
+      "id": "vi14",
+      "owner": "va_daten_aufbereiten",
+      "ports": [
+        {
+          "id": "vp38",
+          "direction": "in",
+          "valueObject": "vo_nutzungsentgelt"
+        },
+        {
+          "id": "vp39",
+          "direction": "in",
+          "valueObject": "vo_rohdaten"
+        },
+        {
+          "id": "vp40",
+          "direction": "out",
+          "valueObject": "vo_trainingsdaten"
+        }
+      ]
+    }
+  ],
+  "portLinks": [
+    {
+      "outer": "vp1",
+      "inner": "vp4"
+    },
+    {
+      "outer": "vp2",
+      "inner": "vp5"
+    },
+    {
+      "outer": "vp3",
+      "inner": "vp6"
+    },
+    {
+      "outer": "vp7",
+      "inner": "vp10"
+    },
+    {
+      "outer": "vp8",
+      "inner": "vp11"
+    },
+    {
+      "outer": "vp9",
+      "inner": "vp12"
+    },
+    {
+      "outer": "vp17",
+      "inner": "vp20"
+    },
+    {
+      "outer": "vp18",
+      "inner": "vp21"
+    },
+    {
+      "outer": "vp19",
+      "inner": "vp22"
+    },
+    {
+      "outer": "vp23",
+      "inner": "vp26"
+    },
+    {
+      "outer": "vp24",
+      "inner": "vp27"
+    },
+    {
+      "outer": "vp25",
+      "inner": "vp28"
+    },
+    {
+      "outer": "vp29",
+      "inner": "vp32"
+    },
+    {
+      "outer": "vp30",
+      "inner": "vp33"
+    },
+    {
+      "outer": "vp31",
+      "inner": "vp34"
+    },
+    {
+      "outer": "vp35",
+      "inner": "vp38"
+    },
+    {
+      "outer": "vp36",
+      "inner": "vp39"
+    },
+    {
+      "outer": "vp37",
+      "inner": "vp40"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ve1",
+      "from": "vp1",
+      "to": "vp7",
+      "valueObject": "vo_nutzungsentgelt"
+    },
+    {
+      "id": "ve2",
+      "from": "vp2",
+      "to": "vp8",
+      "valueObject": "vo_nutzdaten"
+    },
+    {
+      "id": "ve3",
+      "from": "vp9",
+      "to": "vp3",
+      "valueObject": "vo_prognose_service"
+    },
+    {
+      "id": "ve4",
+      "from": "vp15",
+      "to": "vp13",
+      "valueObject": "vo_prognose"
+    },
+    {
+      "id": "ve5",
+      "from": "vp14",
+      "to": "vp16",
+      "valueObject": "vo_daten"
+    },
+    {
+      "id": "ve6",
+      "from": "vp17",
+      "to": "vp23",
+      "valueObject": "vo_nutzungsentgelt"
+    },
+    {
+      "id": "ve7",
+      "from": "vp24",
+      "to": "vp18",
+      "valueObject": "vo_dsgvo_zertifikat"
+    },
+    {
+      "id": "ve8",
+      "from": "vp25",
+      "to": "vp19",
+      "valueObject": "vo_speicher_gpu"
+    },
+    {
+      "id": "ve9",
+      "from": "vp29",
+      "to": "vp35",
+      "valueObject": "vo_nutzungsentgelt"
+    },
+    {
+      "id": "ve10",
+      "from": "vp30",
+      "to": "vp36",
+      "valueObject": "vo_rohdaten"
+    },
+    {
+      "id": "ve11",
+      "from": "vp37",
+      "to": "vp31",
+      "valueObject": "vo_trainingsdaten"
+    }
+  ],
+  "scenario": {
+    "nodes": [
+      {
+        "id": "sn1",
+        "type": "start",
+        "owner": "va_planung_optimieren"
+      },
+      {
+        "id": "sn2",
+        "type": "and",
+        "owner": "va_modell_trainieren",
+        "implicit": true,
+        "note": "Folie: Verzweigung ohne AND-Symbol (D1)."
+      },
+      {
+        "id": "sn3",
+        "type": "stop",
+        "owner": "va_cloud_infrastruktur_hosten"
+      },
+      {
+        "id": "sn4",
+        "type": "stop",
+        "owner": "va_daten_aufbereiten"
+      }
+    ],
+    "edges": [
+      {
+        "from": "sn1",
+        "to": "vi2"
+      },
+      {
+        "from": "vi4",
+        "to": "vi5"
+      },
+      {
+        "from": "vi6",
+        "to": "sn2"
+      },
+      {
+        "from": "sn2",
+        "to": "vi8"
+      },
+      {
+        "from": "sn2",
+        "to": "vi12"
+      },
+      {
+        "from": "vi10",
+        "to": "sn3"
+      },
+      {
+        "from": "vi14",
+        "to": "sn4"
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "element": "vo_speicher_gpu",
+      "note": "Auf der Folie zeigen die Port-Dreiecke für 'Speicher + GPU' an beiden Enden nach innen (Zeichenfehler). Laut Text ist die Richtung Cloud-Anbieter → KI-Unternehmen."
+    },
+    {
+      "element": "vo_rohdaten",
+      "note": "Richtung wie gezeichnet: KI-Unternehmen gibt Rohdaten an den Daten-Dienstleister. Der Text lässt das offen."
+    }
+  ]
+}
