@@ -302,7 +302,13 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
     frag.ports.push({ id: p.id, ifaceId: i.id, x, y, pointing: pointing(ifaceSide.get(i.id)!, p.direction) });
   };
   const addOval = (i: ValueInterface, r: Rect) => {
-    const o: OvalGeom = { id: i.id, owner: i.owner, side: ifaceSide.get(i.id)!, ...r, dot: { x: r.x + r.w / 2, y: r.y + r.h / 2 } };
+    // Verbindungspunkt auf dem Rand des Ovals, der ins Innere des Besitzers zeigt, mittig (Ü05 S. 16)
+    const side = ifaceSide.get(i.id)!;
+    const cx = r.x + r.w / 2;
+    const cy = r.y + r.h / 2;
+    const dot =
+      side === "E" ? { x: r.x, y: cy } : side === "W" ? { x: r.x + r.w, y: cy } : side === "N" ? { x: cx, y: r.y + r.h } : { x: cx, y: r.y };
+    const o: OvalGeom = { id: i.id, owner: i.owner, side, ...r, dot };
     frag.ovals.push(o);
     ovalById.set(i.id, o);
   };

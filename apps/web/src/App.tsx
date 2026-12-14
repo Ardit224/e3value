@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Editor } from "./Editor";
+import { downloadPdf } from "./pdf";
 import {
   buildTables,
   layoutModel,
@@ -393,6 +394,15 @@ export function App() {
                 </button>
                 <button className="secondary" onClick={() => edit(model, undefined)} disabled={!pinnedCount}>
                   Layout zurücksetzen{pinnedCount ? ` (${pinnedCount} verschoben)` : ""}
+                </button>
+                <button
+                  onClick={() =>
+                    downloadPdf(svg, model.title ?? "e³value-Modell", `${model.id}.pdf`).catch((e) =>
+                      setError(`PDF-Export fehlgeschlagen: ${e instanceof Error ? e.message : e}`),
+                    )
+                  }
+                >
+                  PDF herunterladen
                 </button>
                 <button className="secondary" onClick={() => download(`${model.id}.svg`, svg, "image/svg+xml")}>
                   SVG herunterladen

@@ -55,7 +55,7 @@ Markierungen: **[OFFEN]** = die Folien legen es nicht fest oder widersprechen si
 - Ausnahmen:
   - Bei Austauschen **zwischen zwei Aktivitäten desselben Akteurs** sitzt die Schnittstelle nur an der Aktivität (Ü02 S. 27, 30, Ü03 S. 23, 31).
   - Bei Akteuren **ohne Aktivität** (Bundling-Lehrbeispiele Ü02 S. 20–23) sitzt sie nur am Akteur.
-- **Verbindungspunkt:** Ein schwarzer Punkt auf der Schnittstelle markiert, wo der Abhängigkeitspfad andockt (1.10).
+- **Verbindungspunkt:** Ein schwarzer Punkt auf der Schnittstelle markiert, wo der Abhängigkeitspfad andockt (1.10). **Jedes** Oval hat genau einen Punkt, auch ohne angeschlossenen Pfad (z. B. die äußere Schnittstelle am Akteur). Er sitzt **auf dem Rand des Ovals, der ins Innere des Besitzers zeigt**, mittig (Ü05 S. 16; nachgetragen nach Hinweis des Nutzers).
 - **Datenmodell:** `ValueInterface { id, owner: ActorId | ActivityId, ports: ValuePort[] }` plus `PortLink { outer: PortId, inner: PortId }` für die Verbindung Akteur-Schnittstelle ↔ Aktivität-Schnittstelle (bzw. Composite ↔ Mitglied).
 
 ### 1.6 Wertport (Value Port)

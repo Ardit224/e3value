@@ -28,6 +28,7 @@ Die Prüfung, das Diagramm und die Tabellen laufen lokal. Im Chat gibt es keine 
 
 - **Verschieben:** Kästen im Diagramm mit der Maus ziehen. Verschobene Kästen bleiben bei jeder weiteren Änderung an ihrer Stelle; „Layout zurücksetzen“ hebt das auf.
 - **Bearbeiten** (Reiter neben „Prüfung“): Namen ändern (Enter übernimmt), Akteur ↔ Marktsegment umschalten, Akteure, Aktivitäten, Wertobjekte und Austausche löschen (abhängige Elemente werden mitgelöscht). Die Prüfung läuft danach sofort neu.
+- **PDF herunterladen** speichert das aktuelle Diagramm (mit Verschiebungen und Änderungen) als Vektor-PDF auf A4.
 - **Rückgängig** macht die letzten Änderungen schrittweise rückgängig (Verschieben eingeschlossen).
 
 ## Befehle

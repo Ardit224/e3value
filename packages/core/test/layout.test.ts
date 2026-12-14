@@ -177,3 +177,21 @@ describe("Text", () => {
     expect(arialMeasurer.width("Logistik", 14, true)).toBeGreaterThan(arialMeasurer.width("Logistik", 14, false));
   });
 });
+
+describe("Verbindungspunkte (Ü05 S. 16)", () => {
+  it("jedes Oval hat genau einen Punkt, auf dem inneren Rand, mittig", async () => {
+    for (const id of fixtureIds()) {
+      const { geometry } = await layoutModel(loadFixture(id));
+      for (const o of geometry.ovals) {
+        const d = o.dot!;
+        expect(d, `${id}/${o.id}`).toBeDefined();
+        const inner = { E: d.x === o.x, W: d.x === o.x + o.w, N: d.y === o.y + o.h, S: d.y === o.y }[o.side];
+        expect(inner, `${id}/${o.id} Seite ${o.side}`).toBe(true);
+        const mid = o.side === "E" || o.side === "W" ? d.y === o.y + o.h / 2 : d.x === o.x + o.w / 2;
+        expect(mid, `${id}/${o.id}`).toBe(true);
+      }
+      const svg = renderSvg(geometry);
+      expect((svg.match(/class="connect"/g) ?? []).length, id).toBe(geometry.ovals.length);
+    }
+  });
+});

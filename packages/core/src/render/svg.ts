@@ -102,7 +102,6 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
   out.push(`</g>`);
 
   // Schnittstellen und Ports
-  const used = new Set(g.scenarioEdges.flatMap((e) => [e.from, e.to]).filter(Boolean) as string[]);
   out.push(`<g id="interfaces">`);
   for (const o of g.ovals) {
     const r = Math.min(o.w, o.h) / 2;
@@ -116,15 +115,19 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
   for (const e of g.scenarioEdges)
     out.push(`<polyline class="path" points="${pts(e.points)}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="2 3"/>`);
   for (const o of g.ovals)
-    if (o.dot && used.has(o.id)) out.push(`<circle class="connect" cx="${n(o.dot.x)}" cy="${n(o.dot.y)}" r="3" fill="#000"/>`);
+    // jedes Oval hat seinen Verbindungspunkt, auch ohne angeschlossenen Pfad (Ü05 S. 16)
+    if (o.dot) out.push(`<circle class="connect" cx="${n(o.dot.x)}" cy="${n(o.dot.y)}" r="3" fill="#000"/>`);
   for (const s of g.scenarioNodes) out.push(scenarioNode(s));
   out.push(`</g>`);
 
   // Beschriftungen
   out.push(`<g id="labels">`);
   for (const x of boxes) out.push(text(x.label, x.kind === "activity" ? "label-activity" : "label-actor"));
-  for (const e of g.exchanges)
-    out.push(text(e.label, "label-exchange").replace("<text ", `<text stroke="#fff" stroke-width="3" paint-order="stroke" `));
+  for (const e of g.exchanges) {
+    // weißer Hof als eigenes Element darunter (paint-order wird von PDF-Konvertern nicht unterstützt)
+    out.push(text(e.label, "label-halo").replace("<text ", `<text fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" `));
+    out.push(text(e.label, "label-exchange"));
+  }
   out.push(`</g>`);
   out.push(`</svg>`);
   return out.join("\n");
