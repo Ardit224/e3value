@@ -303,3 +303,30 @@ describe("Angleichen", () => {
     expect(after).toBeGreaterThan(before * 3);
   });
 });
+
+describe("Szenario an Ovalen oben/unten", () => {
+  it("Start-/Endpunkt sitzt senkrecht im Inneren, Pfad gerade, nicht auf dem Oval", async () => {
+    let checked = 0;
+    for (const id of fixtureIds()) {
+      const m = loadFixture(id);
+      const { geometry: g } = await layoutModel(m);
+      const oval = new Map(g.ovals.map((o) => [o.id, o]));
+      const node = new Map(g.scenarioNodes.map((n) => [n.id, n]));
+      for (const e of g.scenarioEdges) {
+        for (const [oid, nid] of [[e.from ?? "", e.to ?? ""], [e.to ?? "", e.from ?? ""]] as const) {
+          const o = oval.get(oid);
+          const n = node.get(nid);
+          if (!o || !n || (o.side !== "N" && o.side !== "S") || (n.type !== "start" && n.type !== "stop")) continue;
+          checked++;
+          expect(e.points, `${id}: ${e.id}`).toHaveLength(2);
+          expect(e.points[0]!.x, `${id}: ${e.id}`).toBe(e.points[1]!.x);
+          for (const ov of g.ovals) {
+            const inside = n.x >= ov.x - 8 && n.x <= ov.x + ov.w + 8 && n.y >= ov.y - 8 && n.y <= ov.y + ov.h + 8;
+            expect(inside, `${id}: ${n.id} auf ${ov.id}`).toBe(false);
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+});

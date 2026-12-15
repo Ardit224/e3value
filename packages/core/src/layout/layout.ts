@@ -36,6 +36,7 @@ export const LAYOUT = {
   GAP: 22, // Abstand gestapelter Kästen
   GAP_INT: 84, // Abstand, wenn zwischen den Kästen interne Austausche laufen
   COLW: 34, // Spaltenbreite im Szenario
+  ROWV: 34, // Zeilenabstand im Szenario bei Ovalen oben/unten
   SEG: 8, // Versatz der hinteren Rechtecke beim Marktsegment
   ACT_FONT: 13,
   ACT_LH: 16,
@@ -448,11 +449,17 @@ export async function layoutModel(model: E3Model, opts: LayoutOptions = {}): Pro
       const a = anchors.get(r.a)!;
       const v = inward(a.side);
       let x: number;
-      if (v.x !== 0) x = a.p.x + v.x * r.d * L.COLW + v.x * 10;
-      else x = a.p.x + Math.sign(cx - a.p.x || -1) * r.d * L.COLW;
-      const ys = neigh.map((n) => pos.get(n)?.y).filter((y): y is number => y !== undefined);
-      let y = ys.length ? ys.reduce((s, t) => s + t, 0) / ys.length : a.p.y;
-      if (v.y !== 0 && ys.length === 0) y = a.p.y + v.y * 30;
+      let y: number;
+      if (v.x !== 0) {
+        x = a.p.x + v.x * r.d * L.COLW + v.x * 10;
+        const ys = neigh.map((n) => pos.get(n)?.y).filter((y): y is number => y !== undefined);
+        y = ys.length ? ys.reduce((s, t) => s + t, 0) / ys.length : a.p.y;
+      } else {
+        // Oval oben/unten: Knoten senkrecht ins Innere, damit der Pfad gerade vom Verbindungspunkt
+        // weggeht und nicht am Rand des Ovals entlangläuft
+        x = a.p.x;
+        y = a.p.y + v.y * r.d * L.ROWV;
+      }
       pos.set(id, { x, y });
       const toward = v.x !== 0 ? (v.x < 0 ? "E" : "W") : a.p.x > cx ? "E" : "W";
       flowOf.set(id, sign === 1 ? toward : toward === "E" ? "W" : "E");
