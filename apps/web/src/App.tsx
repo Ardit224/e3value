@@ -9,6 +9,7 @@ import {
   type Geometry,
   type E3Layout,
   renderSvg,
+  highlightIds,
   validateModel,
   type E3Model,
   type TextMeasurer,
@@ -289,7 +290,7 @@ export function App() {
     layoutModel(model, { measurer: canvasMeasurer, ...(pins ? { previous: pins } : {}) })
       .then(({ geometry, layout }) => {
         if (cancelled) return;
-        setSvg(renderSvg(geometry, { title: model.title ?? "e³value-Modell" }));
+        setSvg(renderSvg(geometry, { title: model.title ?? "e³value-Modell", highlight: highlightIds(model) }));
         setLayout(layout);
         setGeometry(geometry);
       })

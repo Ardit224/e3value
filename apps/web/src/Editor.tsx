@@ -1,4 +1,13 @@
-import { removeElement, renameElement, setActorKind, type E3Model } from "@e3/core";
+import { removeElement, renameElement, setActorKind, toggleHighlight, type E3Model } from "@e3/core";
+
+/** Häkchen „neu“: markiert das Element im Diagramm farbig (z. B. „neu durch Änderung“). */
+function Neu({ on, onClick }: { on: boolean; onClick: () => void }) {
+  return (
+    <label className="neu" title="Im Diagramm farbig als neu markieren">
+      <input type="checkbox" checked={on} onChange={onClick} /> neu
+    </label>
+  );
+}
 
 /** Name-Feld, das erst beim Verlassen oder mit Enter übernimmt (sonst würde jede Taste neu layouten). */
 function NameInput({ value, onCommit }: { value: string; onCommit: (v: string) => void }) {
@@ -56,6 +65,9 @@ export function Editor({ model, onChange }: { model: E3Model; onChange: (m: E3Mo
                 )}
               </td>
               <td className="x">
+                <Neu on={!!model.highlights?.includes(a.id)} onClick={() => onChange(toggleHighlight(model, a.id))} />
+              </td>
+              <td className="x">
                 <Del what={a.name} onClick={() => onChange(removeElement(model, a.id))} />
               </td>
             </tr>
@@ -73,6 +85,9 @@ export function Editor({ model, onChange }: { model: E3Model; onChange: (m: E3Mo
               </td>
               <td className="muted" style={{ width: 150 }}>
                 bei {name(a.owner)}
+              </td>
+              <td className="x">
+                <Neu on={!!model.highlights?.includes(a.id)} onClick={() => onChange(toggleHighlight(model, a.id))} />
               </td>
               <td className="x">
                 <Del what={a.name} onClick={() => onChange(removeElement(model, a.id))} />
@@ -94,6 +109,9 @@ export function Editor({ model, onChange }: { model: E3Model; onChange: (m: E3Mo
                 {model.exchanges.filter((e) => e.valueObject === v.id).length}× ausgetauscht
               </td>
               <td className="x">
+                <Neu on={!!model.highlights?.includes(v.id)} onClick={() => onChange(toggleHighlight(model, v.id))} />
+              </td>
+              <td className="x">
                 <Del what={v.name} onClick={() => onChange(removeElement(model, v.id))} />
               </td>
             </tr>
@@ -111,6 +129,9 @@ export function Editor({ model, onChange }: { model: E3Model; onChange: (m: E3Mo
               </td>
               <td style={{ width: 150 }}>{voName(e.valueObject)}</td>
               <td className="x">
+                <Neu on={!!model.highlights?.includes(e.id)} onClick={() => onChange(toggleHighlight(model, e.id))} />
+              </td>
+              <td className="x">
                 <Del what={`Austausch ${voName(e.valueObject)}`} onClick={() => onChange(removeElement(model, e.id))} />
               </td>
             </tr>
@@ -119,7 +140,8 @@ export function Editor({ model, onChange }: { model: E3Model; onChange: (m: E3Mo
       </table>
       <p className="muted">
         Löschen entfernt auch alles, was davon abhängt (z. B. beim Akteur seine Aktivitäten, Schnittstellen und die Gegenseite
-        der Austausche). Die Prüfung läuft danach automatisch neu.
+        der Austausche). Die Prüfung läuft danach automatisch neu. „neu“ markiert ein Element im Diagramm blau (ein
+        markiertes Wertobjekt färbt alle seine Austausche).
       </p>
     </div>
   );

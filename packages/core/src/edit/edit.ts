@@ -122,5 +122,14 @@ export function removeElement(model: E3Model, id: string): E3Model {
   const clean = <T extends { elementIds: string[] }>(rs?: T[]) => rs?.map((r) => ({ ...r, elementIds: r.elementIds.filter((x) => !removed.has(x)) }));
   if (m.assumptions) m.assumptions = clean(m.assumptions)!;
   if (m.openQuestions) m.openQuestions = clean(m.openQuestions)!;
+  if (m.highlights) m.highlights = m.highlights.filter((x) => !removed.has(x));
   return touch(m);
+}
+
+/** Hervorhebung („neu“) eines Elements ein- oder ausschalten. */
+export function toggleHighlight(model: E3Model, id: string): E3Model {
+  const hl = new Set(model.highlights ?? []);
+  if (hl.has(id)) hl.delete(id);
+  else hl.add(id);
+  return { ...model, highlights: [...hl] };
 }

@@ -40,7 +40,8 @@ th { background: #f2f2f2; }
 .editor td { padding: 3px 4px; vertical-align: middle; }
 .editor td input { border: 1px solid transparent; padding: 4px; }
 .editor td input:hover, .editor td input:focus { border-color: #bbb; }
-.editor td.x { width: 34px; text-align: center; }
+.editor td.x { width: 34px; text-align: center; white-space: nowrap; }
+.editor td.x:has(label.neu) { width: 62px; }
 button.del { background: #fff; color: #a40000; border: 1px solid #ddd; padding: 2px 7px; font-size: 12px; }
 button.del:hover { background: #fdecec; border-color: #e3a1a1; }
 .diagram svg text { pointer-events: none; }
@@ -48,3 +49,4 @@ button.del:hover { background: #fdecec; border-color: #e3a1a1; }
 .diagram svg text[data-label]:not(.label-halo):hover { fill: #2864c8; }
 .diagram svg polyline.exchange-hit { pointer-events: stroke; cursor: move; }
 .diagram svg polyline.exchange-hit:hover { stroke-opacity: 0.15; stroke: #2864c8; }
+.editor label.neu { font-size: 12px; color: #1d4ed8; white-space: nowrap; cursor: pointer; margin-right: 6px; }

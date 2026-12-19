@@ -68,7 +68,31 @@ function scenarioNode(s: ScenarioNodeGeom): string {
 }
 
 /** Erzeugt ein eigenständiges SVG (Ebenen getrennt). */
-export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
+/** Farbe für hervorgehobene („neue“) Elemente */
+export const HIGHLIGHT = "#1d4ed8";
+
+/** färbt Kontur und Beschriftung eines Elements in der Hervorhebungsfarbe */
+function mark(el: string, on: boolean, width = 2.5): string {
+  if (!on) return el;
+  return el.replace(/stroke="#000"/g, `stroke="${HIGHLIGHT}"`).replace(/stroke-width="[\d.]+"/, `stroke-width="${width}"`);
+}
+function markText(el: string, on: boolean): string {
+  if (!on) return el;
+  return el.replace("<text ", `<text fill="${HIGHLIGHT}" `).replace(' font-weight="bold"', "").replace("<text ", '<text font-weight="bold" ');
+}
+
+/**
+ * Hervorgehobene IDs eines Modells für die Zeichnung: die Elemente selbst und alle Austausche,
+ * deren Wertobjekt hervorgehoben ist.
+ */
+export function highlightIds(model: { highlights?: string[]; exchanges: { id: string; valueObject: string }[] }): Set<string> {
+  const hl = new Set(model.highlights ?? []);
+  for (const e of model.exchanges) if (hl.has(e.valueObject)) hl.add(e.id);
+  return hl;
+}
+
+export function renderSvg(g: Geometry, opts: { title?: string; highlight?: Set<string> } = {}): string {
+  const hl = opts.highlight ?? new Set<string>();
   const b = g.bounds;
   const out: string[] = [];
   out.push(
@@ -84,14 +108,14 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
   for (const x of boxes) {
     const id = `data-id="${esc(x.id)}"`;
     if (x.kind === "activity") {
-      out.push(`<rect class="activity" ${id} x="${n(x.x)}" y="${n(x.y)}" width="${n(x.w)}" height="${n(x.h)}" rx="18" fill="${COLORS.activity}" stroke="#000" stroke-width="1"/>`);
+      out.push(mark(`<rect class="activity" ${id} x="${n(x.x)}" y="${n(x.y)}" width="${n(x.w)}" height="${n(x.h)}" rx="18" fill="${COLORS.activity}" stroke="#000" stroke-width="1"/>`, hl.has(x.id)));
       continue;
     }
     const fill = x.kind === "compositeActor" ? COLORS.composite : COLORS.actor;
     if (x.kind === "marketSegment")
       for (const d of [16, 8])
-        out.push(`<rect x="${n(x.stack === "right" ? x.x + d : x.x - d)}" y="${n(x.y + d)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`);
-    out.push(`<rect class="${x.kind}" ${id} x="${n(x.x)}" y="${n(x.y)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`);
+        out.push(mark(`<rect x="${n(x.stack === "right" ? x.x + d : x.x - d)}" y="${n(x.y + d)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`, hl.has(x.id)));
+    out.push(mark(`<rect class="${x.kind}" ${id} x="${n(x.x)}" y="${n(x.y)}" width="${n(x.w)}" height="${n(x.h)}" fill="${fill}" stroke="#000" stroke-width="1"/>`, hl.has(x.id)));
   }
   out.push(`</g>`);
 
@@ -105,7 +129,12 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
 
   out.push(`<g id="exchanges" fill="none" stroke="#000" stroke-width="1">`);
   for (const l of g.portLinks) out.push(`<polyline class="portlink" points="${pts(l.points)}"/>`);
-  for (const e of g.exchanges) out.push(`<polyline class="exchange" data-route="${esc(e.id)}" points="${pts(e.points)}"/>`);
+  for (const e of g.exchanges)
+    out.push(
+      hl.has(e.id)
+        ? `<polyline class="exchange" data-route="${esc(e.id)}" points="${pts(e.points)}" stroke="${HIGHLIGHT}" stroke-width="2"/>`
+        : `<polyline class="exchange" data-route="${esc(e.id)}" points="${pts(e.points)}"/>`,
+    );
   // unsichtbare, breitere Greiffläche zum Verschieben der Linien in der Oberfläche (beim PDF-Export entfernt)
   for (const e of g.exchanges)
     out.push(`<polyline class="exchange-hit" data-route="${esc(e.id)}" points="${pts(e.points)}" stroke-opacity="0" stroke-width="9"/>`);
@@ -122,16 +151,16 @@ export function renderSvg(g: Geometry, opts: { title?: string } = {}): string {
   for (const o of g.ovals)
     // jedes Oval hat seinen Verbindungspunkt, auch ohne angeschlossenen Pfad (Ü05 S. 16)
     if (o.dot) out.push(`<circle class="connect" cx="${n(o.dot.x)}" cy="${n(o.dot.y)}" r="3" fill="#000"/>`);
-  for (const s of g.scenarioNodes) out.push(scenarioNode(s));
+  for (const s of g.scenarioNodes) out.push(mark(scenarioNode(s), hl.has(s.id), 2));
   out.push(`</g>`);
 
   // Beschriftungen
   out.push(`<g id="labels">`);
-  for (const x of boxes) out.push(text(x.label, x.kind === "activity" ? "label-activity" : "label-actor", x.id));
+  for (const x of boxes) out.push(markText(text(x.label, x.kind === "activity" ? "label-activity" : "label-actor", x.id), hl.has(x.id)));
   for (const e of g.exchanges) {
     // weißer Hof als eigenes Element darunter (paint-order wird von PDF-Konvertern nicht unterstützt)
     out.push(text(e.label, "label-halo", e.id).replace("<text ", `<text fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" `));
-    out.push(text(e.label, "label-exchange", e.id));
+    out.push(markText(text(e.label, "label-exchange", e.id), hl.has(e.id)));
   }
   out.push(`</g>`);
   out.push(`</svg>`);

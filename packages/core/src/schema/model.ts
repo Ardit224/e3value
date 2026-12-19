@@ -141,6 +141,8 @@ export const E3Model = z.strictObject({
   assumptions: z.array(Remark).optional(),
   /** ungeklärte Punkte */
   openQuestions: z.array(Remark).optional(),
+  /** hervorgehobene Elemente (z. B. „neu durch Änderung“): Akteure, Aktivitäten, Wertobjekte, Austausche, Szenarioknoten */
+  highlights: z.array(Id).optional(),
   /** vom Repair-Loop gesetzt, z.B. "unresolved:PATH_CYCLE" */
   reviewFlags: z.array(z.string()).optional(),
 });

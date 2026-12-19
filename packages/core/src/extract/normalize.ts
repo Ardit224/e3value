@@ -159,6 +159,7 @@ export function normalizeExtraction(ex: Extraction, opts: { id?: string; text?: 
   const innermostIface = new Map<string, string>();
   const ifaceRefs: Record<string, string[]> = {};
 
+  const offerExchanges = new Map<string, string[]>();
   for (const o of validOffers) {
     const outer: Record<SideKey, Map<number, string>> = { a: new Map(), b: new Map() };
     for (const s of ["a", "b"] as SideKey[]) {
@@ -205,6 +206,7 @@ export function normalizeExtraction(ex: Extraction, opts: { id?: string; text?: 
       if (!voIds.has(f.valueObject)) return;
       const from = outer[f.from].get(k)!;
       const to = outer[f.from === "a" ? "b" : "a"].get(k)!;
+      offerExchanges.set(o.id, [...(offerExchanges.get(o.id) ?? []), `ve${exchanges.length + 1}`]);
       exchanges.push({ id: `ve${exchanges.length + 1}`, from, to, valueObject: f.valueObject, ...(span(o.quote) ? { sourceSpan: span(o.quote)! } : {}), confidence: conf(o.confidence) });
     });
   }
@@ -260,5 +262,22 @@ export function normalizeExtraction(ex: Extraction, opts: { id?: string; text?: 
     assumptions: ex.assumptions,
     openQuestions: ex.openQuestions,
   };
+  // Hervorhebung: Elemente aus Anmerkungen, die etwas als „neu“ bzw. „durch Änderung …“ kennzeichnen
+  const NEW = /\bneu\b|\bneue[nmrs]?\b|durch änderung|änderung\s*\d/i;
+  const known = new Set<string>([
+    ...model.actors.map((a) => a.id),
+    ...model.activities.map((a) => a.id),
+    ...model.valueObjects.map((v) => v.id),
+    ...(model.scenario?.nodes ?? []).map((n) => n.id),
+  ]);
+  const hl = new Set<string>();
+  for (const r of [...ex.assumptions, ...ex.openQuestions]) {
+    if (!NEW.test(r.text)) continue;
+    for (const id of r.elementIds) {
+      if (known.has(id)) hl.add(id);
+      for (const x of offerExchanges.get(id) ?? []) hl.add(x);
+    }
+  }
+  if (hl.size) model.highlights = [...hl];
   return { model, issues, ifaceRefs };
 }
